@@ -1,12 +1,12 @@
 import type { SiteConfig, SiteContent } from "@types";
 
 export const CONFIG_PL: SiteConfig = {
-  title: "Alejandro Múnez — Programista Mobile & Web",
-  author: "Alejandro Múnez Cuntez",
+  title: "Artur Gubała — Fullstack Developer",
+  author: "Artur Gubała",
   description:
-    "Inżynier oprogramowania z San Francisco, USA. Specjalizuję się w projektowaniu UI, tworzeniu i utrzymywaniu aplikacji webowych i mobilnych.",
+    "Tworzę aplikacje biznesowe w C# oraz rozwiązania oparte o systemy ERP (PCBiznes, Comarch). Specjalizuję się w aplikacjach mobilnych (Android & iOS), które usprawniają codzienną pracę firm i automatyzują procesy.",
   lang: "pl",
-  siteLogo: "/alejandro-small.jpg",
+  siteLogo: "/artur-small.jpeg",
   navLinks: [
     { text: "Doświadczenie", href: "#experience" },
     { text: "Projekty", href: "#projects" },
@@ -26,41 +26,33 @@ export const CONFIG_PL: SiteConfig = {
 
 export const CONTENT_PL: SiteContent = {
   hero: {
-    name: "Alejandro Múnez",
-    specialty: "Programista Mobile & Web",
+    name: "Artur Gubała",
+    specialty: "Fullstack Developer",
     summary:
-      "Programista z San Francisco, USA. Specjalizuję się w projektowaniu UI, tworzeniu i utrzymywaniu aplikacji webowych i mobilnych.",
+      "Tworzę aplikacje biznesowe w C# oraz rozwiązania oparte o systemy ERP (PCBiznes, Comarch). Specjalizuję się w aplikacjach mobilnych (Android & iOS), które usprawniają codzienną pracę firm i automatyzują procesy.",
     email: "example@email.com",
   },
   experience: [
     {
-      company: "Zalmart",
-      position: "Główny Programista Android",
-      startDate: "Maj 2018",
-      endDate: "Wrz 2020",
+      company: "Prospeo",
+      position: "Programista",
+      startDate: "Kwiecień 2026",
+      endDate: "Do teraz",
       summary: [
-        "Wdrożyłem zaawansowane techniki zarządzania pamięcią i optymalizacji kodu, co skutkowało skróceniem czasu ładowania aplikacji o 40% i zmniejszeniem liczby awarii o 25%. Znacząco poprawiło to doświadczenia użytkowników i zwiększyło retencję o 20%.",
-        "Kierowałem zespołem programistów w budowaniu i integracji nowych funkcji z wykorzystaniem komponentów Jetpack Android, takich jak LiveData i ViewModel. Pozwoliło to na tworzenie skalowalnych i łatwych w utrzymaniu aplikacji, zmniejszając współczynnik awarii o 20% i przyspieszając dostarczanie nowych funkcji o 15%.",
-        "Zintegrowałem Google Pay do płatności w aplikacji, co przyniosło 35% wzrost przychodów z transakcji mobilnych. Dodatkowo wdrożyłem Firebase Analytics, aby uzyskać wgląd w zachowania użytkowników, umożliwiając optymalizacje oparte na danych i 30% wzrost retencji.",
+        "Projektowanie i rozwój rozwiązań dla systemów ERP Comarch, obejmujących raporty, rozszerzenia, dodatki oraz dedykowane aplikacje.",
+        "Praca z bazą danych Microsoft SQL Server, w tym tworzenie i optymalizacja zapytań SQL, projektowanie procedur składowanych oraz przetwarzanie danych na potrzeby raportów, integracji i rozwiązań biznesowych.",
       ],
     },
     {
-      company: "Bankit",
-      position: "Programista Mobilny",
-      startDate: "Lut 2017",
-      endDate: "Maj 2018",
+      company: "ArtexIT",
+      position: "Programista Backend & Mobile",
+      startDate: "Wrzesień 2021",
+      endDate: "Marzec 2026",
       summary: [
-        "Zaprojektowałem i zbudowałem aplikację mobilną z użyciem Flutter, umożliwiając jej wdrożenie na Androida i iOS z jedną bazą kodu. Skróciło to czas rozwoju o 50% i koszty utrzymania o 30%, zapewniając spójne doświadczenie użytkownika na obu platformach.",
-        "Zintegrowałem uwierzytelnianie biometryczne i szyfrowanie danych, znacząco poprawiając bezpieczeństwo danych użytkowników. Wdrożenie to zaowocowało 40% wzrostem zaufania użytkowników i 25% redukcją prób nieautoryzowanego dostępu.",
+        "Tworzenie i optymalizacja raportów na podstawie danych z różnych modułów systemu PCBiznes, z wykorzystaniem bazy danych Firebird (zaawansowane zapytania SQL, procedury składowane, triggery), zapewniających dokładne i aktualne dane biznesowe.",
+        "Projektowanie i rozwój rozszerzeń systemu PCBiznes, w tym tworzenie dedykowanych modułów i integracji. Utrzymywanie oraz rozwój REST API wykorzystywanego przez aplikacje mobilne. Integracja systemu z platformami e-commerce w celu synchronizacji danych (zamówienia, produkty, stany magazynowe).",
+        "Rozwój i utrzymanie aplikacji mobilnych wspierających pracę z systemem PCBiznes, obejmujący implementację nowych funkcjonalności, optymalizację działania oraz integrację z API i systemami backendowymi.",
       ],
-    },
-    {
-      company: "Driveer",
-      position: "Frontend Developer",
-      startDate: "Cze 2015",
-      endDate: "Paź 2016",
-      summary:
-        "Opracowałem i zintegrowałem system śledzenia pojazdów w czasie rzeczywistym z wykorzystaniem WebSockets, poprawiając dokładność i aktualizację danych w aplikacji. Ta funkcjonalność zwiększyła satysfakcję użytkowników o 30% i zmniejszyła liczbę zapytań do obsługi klienta o 25%.",
     },
   ],
   projects: [
@@ -76,8 +68,7 @@ export const CONTENT_PL: SiteContent = {
     },
     {
       name: "Shopp App",
-      summary:
-        "Platforma e-commerce replikująca kluczowe funkcje Shopify.",
+      summary: "Platforma e-commerce replikująca kluczowe funkcje Shopify.",
       linkPreview: "/",
       linkSource: "https://github.com/immois/astro-zen",
       image: "/shopify-clon.png",
@@ -104,9 +95,10 @@ export const CONTENT_PL: SiteContent = {
     projectViewDetails: "Zobacz szczegóły",
     projectTabFrontend: "Frontend",
     projectTabBackend: "Backend",
-    projectsEmptyState: "Na razie brak projektów. Wkrótce się pojawią!",
+    projectsEmptyState: "Wkrótce coś tu wyląduje!",
     contactTitle: "Kontakt",
-    contactDescription: "Masz pytanie lub chcesz nawiązać współpracę? Wyślij mi wiadomość, a odezwę się tak szybko, jak to możliwe.",
+    contactDescription:
+      "Masz pytanie lub chcesz nawiązać współpracę? Wyślij mi wiadomość, a odezwę się tak szybko, jak to możliwe.",
     contactNameLabel: "Imię",
     contactNamePlaceholder: "Twoje imię",
     contactEmailLabel: "Email",
@@ -132,7 +124,8 @@ export const CONTENT_PL: SiteContent = {
     {
       slug: "spotifu-music",
       name: "Spotifu Music",
-      summary: "Aplikacja do strumieniowania muzyki naśladująca główne funkcje Spotify.",
+      summary:
+        "Aplikacja do strumieniowania muzyki naśladująca główne funkcje Spotify.",
       description: `Spotifu Music to nowoczesna aplikacja do strumieniowania muzyki, zbudowana jako klon funkcjonalności Spotify. Projekt powstał z myślą o zapewnieniu użytkownikom intuicyjnego interfejsu do odkrywania, odtwarzania i zarządzania muzyką.
 
 Aplikacja oferuje pełną funkcjonalność odtwarzacza muzycznego, w tym tworzenie playlist, wyszukiwanie utworów i artystów oraz personalizowane rekomendacje. Projekt został zrealizowany z wykorzystaniem najnowszych technologii webowych, zapewniając płynne działanie i responsywny design.
@@ -153,7 +146,7 @@ Kluczowe funkcjonalności obejmują system autentykacji użytkowników, integrac
         "Spotify Web API",
         "Axios",
         "React Player",
-        "Zustand"
+        "Zustand",
       ],
       architecture: `Aplikacja została zbudowana w architekturze komponentowej z wykorzystaniem React i Next.js. Zarządzanie stanem globalnym odbywa się poprzez Redux Toolkit i Zustand dla różnych warstw danych.
 
@@ -187,7 +180,7 @@ Projekt kładzie duży nacisk na doświadczenie użytkownika, oferując intuicyj
         "Prisma",
         "PostgreSQL",
         "React Hook Form",
-        "Zod"
+        "Zod",
       ],
       architecture: `Aplikacja została zbudowana w architekturze full-stack z wykorzystaniem Next.js 14 i API Routes. Backend wykorzystuje Prisma ORM do komunikacji z bazą danych PostgreSQL, zapewniając type-safety na każdym poziomie aplikacji.
 
@@ -221,7 +214,7 @@ Projekt został zaprojektowany z myślą o skalowalności i wydajności, obsług
         "Cloudinary",
         "Prisma",
         "MongoDB",
-        "React Query"
+        "React Query",
       ],
       architecture: `Aplikacja wykorzystuje architekturę hybrydową z Next.js, łącząc Server-Side Rendering dla publicznych profili z Client-Side Rendering dla dynamicznych feedów. MongoDB jako baza NoSQL zapewnia elastyczność w przechowywaniu różnorodnych typów postów.
 
@@ -238,6 +231,6 @@ Zaimplementowano infinite scroll z wykorzystaniem Intersection Observer API oraz
 
       Przez lata doskonaliłem umiejętności tworzenia solidnych, przyjaznych dla użytkownika aplikacji, które nie tylko spełniają potrzeby użytkowników, ale także poszerzają granice możliwości. Moje projekty obejmują innowacyjne aplikacje mobilne i responsywne projekty webowe, z naciskiem na wydajność, bezpieczeństwo i skalowalność.
     `,
-    image: "/alejandro-big.jpg",
+    image: "/artur-big.jpeg",
   },
 };

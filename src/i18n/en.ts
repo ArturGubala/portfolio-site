@@ -1,12 +1,12 @@
 import type { SiteConfig, SiteContent } from "@types";
 
 export const CONFIG_EN: SiteConfig = {
-  title: "Alejandro Múnez — Mobile & Web Developer",
-  author: "Alejandro Múnez Cuntez",
+  title: "Artur Gubała — Fullstack Developer",
+  author: "Artur Gubała",
   description:
-    "Software Engineer based in San Francisco, USA. I specialize in UI design, web and mobile application development and maintenance.",
+    "I build business applications in C# and develop solutions based on ERP systems (PCBiznes, Comarch). I specialize in mobile (Android & iOS) applications that streamline daily business operations and automate processes.",
   lang: "en",
-  siteLogo: "/alejandro-small.jpg",
+  siteLogo: "/artur-small.jpeg",
   navLinks: [
     { text: "Experience", href: "#experience" },
     { text: "Projects", href: "#projects" },
@@ -26,41 +26,33 @@ export const CONFIG_EN: SiteConfig = {
 
 export const CONTENT_EN: SiteContent = {
   hero: {
-    name: "Alejandro Múnez",
-    specialty: "Mobile & Web Developer",
+    name: "Artur Gubała",
+    specialty: "Fullstack Developer",
     summary:
-      "Developer based in San Francisco, USA. I specialize in UI design, web and mobile application development and maintenance.",
+      "I build business applications in C# and develop solutions based on ERP systems (PCBiznes, Comarch). I specialize in mobile (Android & iOS) applications that streamline daily business operations and automate processes.",
     email: "example@email.com",
   },
   experience: [
     {
-      company: "Zalmart",
-      position: "Lead Android Developer",
-      startDate: "May 2018",
-      endDate: "Sept 2020",
+      company: "Prospeo",
+      position: "Developer",
+      startDate: "Apr 2026",
+      endDate: "Now",
       summary: [
-        "Implemented advanced memory management and code optimization techniques, resulting in a reduction in application load time by 40% and a decrease in crashes by 25%. This significantly improved user experience and increased user retention by 20%.",
-        "I led a team of developers in building and integrating new features using Jetpack Android components such as LiveData and ViewModel. This enabled us to build scalable and maintainable applications, reducing the crash rate by 20% and speeding up the time to delivery of new features by 15%.",
-        "Integrated Google Pay for in-app purchases, resulting in a 35% increase in mobile transaction revenue. Additionally, implemented Firebase Analytics to gain insights into user behavior, enabling data-driven optimizations and a 30% increase in user retention.",
+        "Design and development of solutions for Comarch ERP systems, including reports, extensions, add-ons, and dedicated applications.",
+        "Working with Microsoft SQL Server, including writing and optimizing SQL queries, designing stored procedures, and processing data for reporting, integrations, and business solutions.",
       ],
     },
     {
-      company: "Bankit",
-      position: "Mobile Developer",
-      startDate: "Feb 2017",
-      endDate: "May 2018",
+      company: "ArtexIT",
+      position: "Backend & Mobile Developer",
+      startDate: "Sep 2021",
+      endDate: "Mar 2026",
       summary: [
-        "I designed and developed a mobile application using Flutter, allowing it to be deployed on both Android and iOS with a single codebase. This reduced development time by 50% and maintenance costs by 30%, facilitating a consistent user experience on both platforms.",
-        "I integrated biometric authentication and data encryption, significantly improving the security of user data. This implementation resulted in a 40% increase in user trust and a 25% reduction in unauthorized access attempts.",
+        "Design and optimization of reports based on data from various PCBiznes system modules, using the Firebird database (advanced SQL queries, stored procedures, triggers) to ensure accurate and up-to-date business insights.",
+        "Development of custom extensions for the PCBiznes system, including dedicated modules and integrations. Maintenance and further development of a REST API used by mobile applications. Integration with e-commerce platforms to enable data synchronization (orders, products, inventory levels).",
+        "Development and maintenance of mobile applications supporting daily work with the PCBiznes system, including implementation of new features, performance optimization, and integration with APIs and backend systems.",
       ],
-    },
-    {
-      company: "Driveer",
-      position: "Frontend Developer",
-      startDate: "Jun 2015",
-      endDate: "Oct 2016",
-      summary:
-        "Developed and integrated a real-time vehicle tracking system using WebSockets, improving accuracy and data update in the application. This functionality increased user satisfaction by 30% and reduced customer service inquiries by 25%.",
     },
   ],
   projects: [
@@ -104,7 +96,8 @@ export const CONTENT_EN: SiteContent = {
     projectTabBackend: "Backend",
     projectsEmptyState: "No projects available yet. Stay tuned!",
     contactTitle: "Get in Touch",
-    contactDescription: "Have a question or want to work together? Send me a message and I'll get back to you as soon as possible.",
+    contactDescription:
+      "Have a question or want to work together? Send me a message and I'll get back to you as soon as possible.",
     contactNameLabel: "Name",
     contactNamePlaceholder: "Your name",
     contactEmailLabel: "Email",
@@ -112,7 +105,8 @@ export const CONTENT_EN: SiteContent = {
     contactMessageLabel: "Message",
     contactMessagePlaceholder: "Your message...",
     contactSubmitButton: "Send Message",
-    contactSuccessMessage: "Thank you! Your message has been sent successfully.",
+    contactSuccessMessage:
+      "Thank you! Your message has been sent successfully.",
     contactErrorMessage: "Something went wrong. Please try again later.",
     contactCaptchaError: "Please complete the captcha verification.",
     // Project detail page
@@ -151,7 +145,7 @@ Key features include user authentication system, integration with music APIs, ad
         "Spotify Web API",
         "Axios",
         "React Player",
-        "Zustand"
+        "Zustand",
       ],
       architecture: `The application was built using a component-based architecture with React and Next.js. Global state management is handled through Redux Toolkit and Zustand for different data layers.
 
@@ -185,7 +179,7 @@ The project places great emphasis on user experience, offering an intuitive admi
         "Prisma",
         "PostgreSQL",
         "React Hook Form",
-        "Zod"
+        "Zod",
       ],
       architecture: `The application was built using a full-stack architecture with Next.js 14 and API Routes. The backend uses Prisma ORM to communicate with PostgreSQL database, ensuring type-safety at every level of the application.
 
@@ -219,7 +213,7 @@ The project was designed with scalability and performance in mind, handling larg
         "Cloudinary",
         "Prisma",
         "MongoDB",
-        "React Query"
+        "React Query",
       ],
       architecture: `The application uses a hybrid architecture with Next.js, combining Server-Side Rendering for public profiles with Client-Side Rendering for dynamic feeds. MongoDB as a NoSQL database provides flexibility in storing various types of posts.
 
@@ -236,6 +230,6 @@ Infinite scroll was implemented using the Intersection Observer API and prefetch
 
       Over the years, I've honed my skills in building robust, user-friendly applications that not only meet the needs of users but also push the boundaries of what's possible. My projects range from innovative mobile applications to responsive web designs, all with a focus on performance, security, and scalability.
     `,
-    image: "/alejandro-big.jpg",
+    image: "/artur-big.jpeg",
   },
 };
