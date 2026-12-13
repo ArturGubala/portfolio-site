@@ -18,6 +18,8 @@ export interface UiStrings {
   projectViewDetails: string;
   projectTabFrontend: string;
   projectTabBackend: string;
+  projectTabMobile: string;
+  projectTabOther: string;
   projectsEmptyState: string;
   contactTitle: string;
   contactDescription: string;
@@ -67,13 +69,15 @@ export interface ExperienceProps {
   summary: string | string[];
 }
 
+export type ProjectCategory = "frontend" | "backend" | "mobile" | "other";
+
 export interface ProjectProps {
   name: string;
   summary: string;
   image: string;
   linkPreview?: string;
   linkSource?: string;
-  category: "frontend" | "backend";
+  category: ProjectCategory;
   slug?: string;
 }
 
@@ -83,7 +87,7 @@ export interface ProjectDetailProps {
   summary: string;
   description: string;
   image: string;
-  category: "frontend" | "backend";
+  category: ProjectCategory;
 
   // General section
   liveLink?: string;

@@ -94,6 +94,8 @@ export const CONTENT_EN: SiteContent = {
     projectViewDetails: "View Details",
     projectTabFrontend: "Frontend",
     projectTabBackend: "Backend",
+    projectTabMobile: "Mobile",
+    projectTabOther: "Other",
     projectsEmptyState: "No projects available yet. Stay tuned!",
     contactTitle: "Get in Touch",
     contactDescription:
@@ -225,11 +227,11 @@ Infinite scroll was implemented using the Intersection Observer API and prefetch
     },
   ],
   about: {
-    description: `
-      Hi, I'm Alejandro Múnez, a passionate Mobile and Web Developer with a knack for crafting seamless digital experiences. With a strong background in both Android and iOS development, as well as front-end web technologies, I thrive in the intersection where creativity meets technology.
+    description: `Hi, I'm Artur — a developer who has been building software for businesses since 2021. I work mainly in C#, connecting ERP systems with applications that make everyday work genuinely easier: from reports and extensions, through integrations and REST APIs, to mobile apps for Android and iOS.
 
-      Over the years, I've honed my skills in building robust, user-friendly applications that not only meet the needs of users but also push the boundaries of what's possible. My projects range from innovative mobile applications to responsive web designs, all with a focus on performance, security, and scalability.
-    `,
+During more than four years at ArtexIT, I built solutions around the PCBiznes system — writing advanced queries, stored procedures and triggers in Firebird, developing dedicated modules and e-commerce integrations, and building mobile apps powered by the company's API. Today at Prospeo, I work with Comarch ERP and Microsoft SQL Server, creating reports, add-ons and dedicated applications.
+
+What I enjoy most is the moment a manual, time-consuming process turns into a few clicks. That's why, before writing any code, I make sure I understand how the business works and what its people actually need. I focus on solutions that are easy to use, perform well and are simple to extend.`,
     image: "/artur-big.jpeg",
   },
 };

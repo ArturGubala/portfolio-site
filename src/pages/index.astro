@@ -25,8 +25,12 @@ const web3formsKey = import.meta.env.WEB3FORMS_ACCESS_KEY;
     sourceLabel={ui.projectSource}
     previewLabel={ui.projectPreview}
     viewDetailsLabel={ui.projectViewDetails}
-    tabFrontend={ui.projectTabFrontend}
-    tabBackend={ui.projectTabBackend}
+    tabLabels={{
+      frontend: ui.projectTabFrontend,
+      backend: ui.projectTabBackend,
+      mobile: ui.projectTabMobile,
+      other: ui.projectTabOther,
+    }}
     emptyStateMessage={ui.projectsEmptyState}
     locale={locale}
   />

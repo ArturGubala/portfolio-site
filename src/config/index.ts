@@ -102,6 +102,8 @@ export const SITE_CONTENT: SiteContent = {
     projectViewDetails: "View Details",
     projectTabFrontend: "Frontend",
     projectTabBackend: "Backend",
+    projectTabMobile: "Mobile",
+    projectTabOther: "Other",
     projectsEmptyState: "No projects available yet. Stay tuned!",
     contactTitle: "Get in Touch",
     contactDescription: "Have a question or want to work together? Send me a message and I'll get back to you as soon as possible.",

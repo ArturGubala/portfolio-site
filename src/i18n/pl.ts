@@ -95,6 +95,8 @@ export const CONTENT_PL: SiteContent = {
     projectViewDetails: "Zobacz szczegóły",
     projectTabFrontend: "Frontend",
     projectTabBackend: "Backend",
+    projectTabMobile: "Mobile",
+    projectTabOther: "Inne",
     projectsEmptyState: "Wkrótce coś tu wyląduje!",
     contactTitle: "Kontakt",
     contactDescription:
@@ -226,11 +228,11 @@ Zaimplementowano infinite scroll z wykorzystaniem Intersection Observer API oraz
     },
   ],
   about: {
-    description: `
-      Cześć, jestem Alejandro Múnez — pasjonat programowania aplikacji mobilnych i webowych, z talentem do tworzenia płynnych doświadczeń cyfrowych. Dzięki solidnemu doświadczeniu w programowaniu na Androida i iOS oraz technologiach front-endowych, rozwijam się na styku kreatywności i technologii.
+    description: `Cześć, jestem Artur — programista, który od 2021 roku tworzy oprogramowanie dla firm. Na co dzień piszę w C# i łączę świat systemów ERP z aplikacjami, które realnie ułatwiają pracę: od raportów i rozszerzeń, przez integracje i REST API, aż po aplikacje mobilne na Androida i iOS.
 
-      Przez lata doskonaliłem umiejętności tworzenia solidnych, przyjaznych dla użytkownika aplikacji, które nie tylko spełniają potrzeby użytkowników, ale także poszerzają granice możliwości. Moje projekty obejmują innowacyjne aplikacje mobilne i responsywne projekty webowe, z naciskiem na wydajność, bezpieczeństwo i skalowalność.
-    `,
+Przez ponad cztery lata w ArtexIT rozwijałem rozwiązania wokół systemu PCBiznes — pisałem zaawansowane zapytania, procedury składowane i triggery w bazie Firebird, budowałem dedykowane moduły i integracje z platformami e-commerce oraz rozwijałem aplikacje mobilne korzystające z firmowego API. Obecnie w Prospeo pracuję z systemami Comarch ERP i Microsoft SQL Server, tworząc raporty, dodatki i dedykowane aplikacje.
+
+Najbardziej lubię moment, w którym ręczny, czasochłonny proces zamienia się w kilka kliknięć. Dlatego zanim zacznę pisać kod, staram się dobrze zrozumieć, jak działa firma i czego naprawdę potrzebują jej pracownicy. Stawiam na rozwiązania proste w obsłudze, wydajne i łatwe w dalszym rozwoju.`,
     image: "/artur-big.jpeg",
   },
 };
