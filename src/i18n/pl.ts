@@ -241,7 +241,7 @@ Zaimplementowano infinite scroll z wykorzystaniem Intersection Observer API oraz
       name: "Tasky",
       summary:
         "Aplikacja na Androida do planowania dnia — wydarzenia, zadania i przypomnienia w jednym miejscu, także bez internetu.",
-      description: `Tasky to natywna aplikacja na Androida do zarządzania agendą: wydarzeniami, zadaniami i przypomnieniami zebranymi w jednym widoku dnia. Projekt powstał w ramach 12-tygodniowego, indywidualnego mentoringu u Philippa Lacknera i obejmuje pełną ścieżkę użytkownika — od rejestracji i logowania, przez plan dnia, po edycję szczegółów i powiadomienia.
+      description: `Tasky to natywna aplikacja na Androida do zarządzania agendą: wydarzeniami, zadaniami i przypomnieniami zebranymi w jednym widoku dnia. Obejmuje pełną ścieżkę użytkownika — od rejestracji i logowania, przez plan dnia, po edycję szczegółów i powiadomienia.
 
 Ekran główny pokazuje agendę wybranego dnia z poziomym wyborem daty (±15 dni), kalendarzem oraz wskaźnikiem bieżącej godziny. Nowe wpisy dodaje się z menu przycisku „+”, a każdy element można otworzyć, edytować lub usunąć z menu kontekstowego. Zadania oznacza się jako wykonane bezpośrednio z listy.
 

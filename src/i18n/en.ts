@@ -240,7 +240,7 @@ Infinite scroll was implemented using the Intersection Observer API and prefetch
       name: "Tasky",
       summary:
         "An Android app for planning your day — events, tasks and reminders in one place, even without internet.",
-      description: `Tasky is a native Android agenda app that brings events, tasks and reminders together in a single day view. It was built during a 12-week, one-on-one mentorship with Philipp Lackner and covers the full user journey — from sign-up and login, through the daily plan, to editing details and notifications.
+      description: `Tasky is a native Android agenda app that brings events, tasks and reminders together in a single day view. It covers the full user journey — from sign-up and login, through the daily plan, to editing details and notifications.
 
 The main screen shows the agenda for the selected day, with a horizontal date picker (±15 days), a calendar and a current-time indicator. New entries are added from the "+" button menu, and every item can be opened, edited or deleted from its context menu. Tasks can be marked as done right from the list.
 
