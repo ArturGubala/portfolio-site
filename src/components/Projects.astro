@@ -17,7 +17,7 @@ interface Props {
 
 const { projects, sectionTitle, sourceLabel, previewLabel, viewDetailsLabel, tabLabels, emptyStateMessage, locale } = Astro.props;
 
-const categories: ProjectCategory[] = ["frontend", "backend", "mobile", "other"];
+const categories: ProjectCategory[] = ["mobile", "frontend", "backend", "other"];
 const tabs = categories.map((category) => ({
   category,
   label: tabLabels[category],
