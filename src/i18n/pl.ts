@@ -84,6 +84,15 @@ export const CONTENT_PL: SiteContent = {
       category: "frontend" as const,
       slug: "clontagram",
     },
+    {
+      name: "Tasky",
+      summary:
+        "Aplikacja na Androida do planowania dnia — wydarzenia, zadania i przypomnienia w jednym miejscu, także bez internetu.",
+      linkSource: "https://github.com/ArturGubala/Tasky",
+      image: "/projects/tasky/tasky-card.webp",
+      category: "mobile" as const,
+      slug: "tasky",
+    },
   ],
   ui: {
     heroCtaButton: "Skontaktuj się",
@@ -121,6 +130,7 @@ export const CONTENT_PL: SiteContent = {
     projectDetailSource: "Kod źródłowy",
     projectDetailDownload: "Pobierz",
     projectDetailScreenshots: "Zrzuty ekranu",
+    projectDetailDiagrams: "Diagramy",
   },
   projectDetails: [
     {
@@ -225,6 +235,57 @@ Real-time chat został zaimplementowany przy użyciu Socket.io, umożliwiając n
 System powiadomień działa w czasie rzeczywistym, informując użytkowników o nowych polubeniach, komentarzach i obserwujących. Feed jest generowany algorytmicznie z uwzględnieniem popularności i czasu publikacji postów.
 
 Zaimplementowano infinite scroll z wykorzystaniem Intersection Observer API oraz prefetching następnych stron. Optymistyczne aktualizacje UI sprawiają, że interakcje (polubienia, komentarze) są natychmiastowe, a synchronizacja z serwerem odbywa się w tle.`,
+    },
+    {
+      slug: "tasky",
+      name: "Tasky",
+      summary:
+        "Aplikacja na Androida do planowania dnia — wydarzenia, zadania i przypomnienia w jednym miejscu, także bez internetu.",
+      description: `Tasky to natywna aplikacja na Androida do zarządzania agendą: wydarzeniami, zadaniami i przypomnieniami zebranymi w jednym widoku dnia. Projekt powstał w ramach 12-tygodniowego, indywidualnego mentoringu u Philippa Lacknera i obejmuje pełną ścieżkę użytkownika — od rejestracji i logowania, przez plan dnia, po edycję szczegółów i powiadomienia.
+
+Ekran główny pokazuje agendę wybranego dnia z poziomym wyborem daty (±15 dni), kalendarzem oraz wskaźnikiem bieżącej godziny. Nowe wpisy dodaje się z menu przycisku „+”, a każdy element można otworzyć, edytować lub usunąć z menu kontekstowego. Zadania oznacza się jako wykonane bezpośrednio z listy.
+
+Wydarzenia mają godzinę rozpoczęcia i zakończenia, przypomnienie, do 10 zdjęć (automatycznie kompresowanych do maks. 1 MB) oraz listę uczestników z podziałem na osoby, które przyjdą lub nie. Uprawnienia zależą od roli: twórca może edytować całe wydarzenie, a uczestnik tylko je przegląda i ustawia własne przypomnienie.
+
+Aplikacja działa w trybie offline-first — po pierwszym zalogowaniu można z niej korzystać bez internetu, a zmiany synchronizują się z serwerem w tle, gdy wróci połączenie. Lokalne powiadomienia przypominają o nadchodzących wpisach, a dotknięcie powiadomienia otwiera szczegóły elementu. Interfejs obsługuje tryb jasny i ciemny oraz dopasowuje układ do telefonów i tabletów w obu orientacjach.`,
+      image: "/projects/tasky/tasky-cover.webp",
+      category: "mobile" as const,
+      linkSource: "https://github.com/ArturGubala/Tasky",
+      screenshots: [
+        "/projects/tasky/01-agenda.webp",
+        "/projects/tasky/02-new-item.webp",
+        "/projects/tasky/03-event-details.webp",
+        "/projects/tasky/04-event-attendees.webp",
+        "/projects/tasky/05-event-edit.webp",
+        "/projects/tasky/06-task-details.webp",
+        "/projects/tasky/07-dark-mode.webp",
+        "/projects/tasky/08-sign-up.webp",
+      ],
+      techStack: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Coroutines & Flow",
+        "MVI",
+        "Clean Architecture",
+        "Room",
+        "Ktor",
+        "Koin",
+        "WorkManager",
+        "DataStore",
+        "Android Keystore",
+        "Navigation Compose",
+        "Kotlinx Serialization",
+        "Coil",
+      ],
+      architecture: `Aplikacja jest zbudowana zgodnie z Clean Architecture — z podziałem na warstwy prezentacji, domeny i danych, pogrupowane według funkcjonalności (auth, agenda, core). Warstwa prezentacji wykorzystuje wzorzec MVI: każdy ekran ma ViewModel, który udostępnia niemutowalny stan przez StateFlow, przyjmuje akcje użytkownika i emituje jednorazowe zdarzenia (nawigacja, komunikaty) przez Channel. Interfejs powstał w całości w Jetpack Compose, z własnym design systemem opartym o Material 3.
+
+Repozytoria działają w modelu offline-first: każda zmiana trafia najpierw do bazy Room, która jest jedynym źródłem prawdy dla UI, a dopiero potem jest wysyłana do API. Jeśli żądanie się nie powiedzie, operacja ląduje w tabelach oczekujących synchronizacji, a WorkManager ponawia ją z wykładniczym backoffem, gdy urządzenie odzyska połączenie. Osobny, okresowy worker pobiera agendę z serwera, a konflikty rozwiązywane są strategią „ostatni zapis wygrywa”.
+
+Komunikację sieciową obsługuje Ktor — z kluczem API i automatycznym odświeżaniem tokenów Bearer. Dane sesji są przechowywane w DataStore i szyfrowane algorytmem AES kluczem z Android Keystore. Zdjęcia wydarzeń są kompresowane na urządzeniu i wysyłane dwuetapowo: bezpośrednio do S3 przez wygenerowany adres, a następnie potwierdzane w API. Powiadomienia planuje AlarmManager, a przy wylogowaniu zaplanowane alarmy i tokeny są czyszczone.
+
+Zależności są wstrzykiwane przez Koin, a błędy modelowane typowanym wrapperem Result<T, DataError> i mapowane w UI na czytelne komunikaty.`,
+      diagrams: ["/projects/tasky/tasky-architecture.svg"],
     },
   ],
   about: {

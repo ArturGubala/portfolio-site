@@ -15,6 +15,7 @@ interface Props {
   sourceLabel: string;
   downloadLabel: string;
   screenshotsLabel: string;
+  diagramsLabel: string;
 }
 
 const {
@@ -29,9 +30,16 @@ const {
   sourceLabel,
   downloadLabel,
   screenshotsLabel,
+  diagramsLabel,
 } = Astro.props;
 
 const backUrl = locale === "pl" ? "/" : "/en/";
+
+// Mobile apps get a denser grid of portrait phone screenshots.
+const isMobile = project.category === "mobile";
+const screenshotSize = isMobile
+  ? { width: 720, height: 1603 }
+  : { width: 600, height: 400 };
 ---
 
 <div class="pb-20">
@@ -157,17 +165,27 @@ const backUrl = locale === "pl" ? "/" : "/en/";
       project.screenshots && project.screenshots.length > 0 && (
         <div class="mt-8">
           <h3 class="mb-4 text-xl font-medium text-white">{screenshotsLabel}</h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            {project.screenshots.map((screenshot) => (
-              <div class="overflow-hidden rounded-xl border border-neutral/20">
+          <div
+            class:list={[
+              "grid gap-4",
+              isMobile ? "grid-cols-2 sm:grid-cols-4" : "sm:grid-cols-2",
+            ]}
+          >
+            {project.screenshots.map((screenshot, index) => (
+              <a
+                href={screenshot}
+                target="_blank"
+                class="block overflow-hidden rounded-xl border border-neutral/20 transition-colors hover:border-neutral/40"
+              >
                 <Image
                   src={screenshot}
-                  alt={`${project.name} screenshot`}
-                  width="600"
-                  height="400"
+                  alt={`${project.name} — ${screenshotsLabel} (${index + 1}/${project.screenshots!.length})`}
+                  width={screenshotSize.width}
+                  height={screenshotSize.height}
+                  loading="lazy"
                   class="w-full"
                 />
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -221,18 +239,22 @@ const backUrl = locale === "pl" ? "/" : "/en/";
     {
       project.diagrams && project.diagrams.length > 0 && (
         <div>
-          <h3 class="mb-4 text-xl font-medium text-white">Diagrams</h3>
+          <h3 class="mb-4 text-xl font-medium text-white">{diagramsLabel}</h3>
           <div class="space-y-4">
             {project.diagrams.map((diagram) => (
-              <div class="overflow-hidden rounded-2xl border border-neutral/20 bg-[#1c232d]/50 p-4">
+              <a
+                href={diagram}
+                target="_blank"
+                class="block overflow-hidden rounded-2xl border border-neutral/20 bg-[#1c232d]/50 p-4 transition-colors hover:border-neutral/40"
+              >
                 <Image
                   src={diagram}
-                  alt="Architecture diagram"
+                  alt={`${project.name} — ${architectureLabel}`}
                   width="800"
                   height="600"
                   class="w-full"
                 />
-              </div>
+              </a>
             ))}
           </div>
         </div>

@@ -43,6 +43,7 @@ export interface UiStrings {
   projectDetailSource: string;
   projectDetailDownload: string;
   projectDetailScreenshots: string;
+  projectDetailDiagrams: string;
 }
 
 export interface SiteContent {

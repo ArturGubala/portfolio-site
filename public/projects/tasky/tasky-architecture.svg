@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-lime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#caef45"/>
+    </marker>
+  </defs>
+
+  <style>
+    .band { fill: #ffffff; fill-opacity: 0.025; stroke: #94a3b8; stroke-opacity: 0.18; }
+    .band-label { fill: #94a3b8; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+    .box { fill: #1c232d; stroke: #94a3b8; stroke-opacity: 0.4; stroke-width: 1.5; }
+    .box-accent { fill: #1c232d; stroke: #caef45; stroke-opacity: 0.8; stroke-width: 1.5; }
+    .box-external { fill: #1c232d; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .title { fill: #e2e8f0; font-size: 25px; font-weight: 600; }
+    .sub { fill: #94a3b8; font-size: 18px; }
+    .edge { stroke: #94a3b8; stroke-width: 2; fill: none; }
+    .edge-sync { stroke: #caef45; stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+    .edge-label { fill: #94a3b8; font-size: 16px; }
+  </style>
+
+  <rect width="1200" height="820" rx="20" fill="#151c24"/>
+
+  <!-- Presentation -->
+  <rect class="band" x="10" y="10" width="1180" height="170" rx="18"/>
+  <text class="band-label" x="34" y="40">PRESENTATION</text>
+  <rect class="box" x="60" y="62" width="440" height="92" rx="14"/>
+  <text class="title" x="280" y="100" text-anchor="middle">Jetpack Compose UI</text>
+  <text class="sub" x="280" y="128" text-anchor="middle">Material 3 · adaptive layouts · light &amp; dark</text>
+  <rect class="box" x="700" y="62" width="440" height="92" rx="14"/>
+  <text class="title" x="920" y="100" text-anchor="middle">ViewModel (MVI)</text>
+  <text class="sub" x="920" y="128" text-anchor="middle">StateFlow state · actions · one-off events</text>
+  <path class="edge" d="M502 92 H698" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="600" y="84" text-anchor="middle">Action</text>
+  <path class="edge" d="M698 126 H502" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="600" y="146" text-anchor="middle">State</text>
+
+  <!-- Domain -->
+  <rect class="band" x="10" y="200" width="1180" height="130" rx="18"/>
+  <text class="band-label" x="34" y="230">DOMAIN</text>
+  <rect class="box" x="60" y="244" width="1080" height="70" rx="14"/>
+  <text class="title" x="600" y="274" text-anchor="middle">Event · Task · Reminder · repository interfaces</text>
+  <text class="sub" x="600" y="300" text-anchor="middle">validation · Result&lt;T, DataError&gt; · notification &amp; sync schedulers</text>
+  <path class="edge" d="M920 156 V242" marker-end="url(#arrow)"/>
+
+  <!-- Data -->
+  <rect class="band" x="10" y="350" width="1180" height="290" rx="18"/>
+  <text class="band-label" x="34" y="380">DATA</text>
+  <rect class="box-accent" x="360" y="394" width="480" height="84" rx="14"/>
+  <text class="title" x="600" y="430" text-anchor="middle">Offline-first repositories</text>
+  <text class="sub" x="600" y="457" text-anchor="middle">write locally first, then call the API</text>
+  <path class="edge" d="M600 316 V392" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="60" y="530" width="300" height="92" rx="14"/>
+  <text class="title" x="210" y="568" text-anchor="middle">Room</text>
+  <text class="sub" x="210" y="596" text-anchor="middle">local source of truth</text>
+
+  <rect class="box" x="450" y="530" width="300" height="92" rx="14"/>
+  <text class="title" x="600" y="568" text-anchor="middle">Ktor client</text>
+  <text class="sub" x="600" y="596" text-anchor="middle">API key · Bearer + token refresh</text>
+
+  <rect class="box" x="840" y="530" width="300" height="92" rx="14"/>
+  <text class="title" x="990" y="568" text-anchor="middle">WorkManager</text>
+  <text class="sub" x="990" y="596" text-anchor="middle">pending-sync queue · backoff</text>
+
+  <path class="edge" d="M420 480 L260 528" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="300" y="494" text-anchor="middle">1. save</text>
+  <path class="edge" d="M600 480 V528" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="612" y="510">2. sync</text>
+  <path class="edge-sync" d="M780 480 L940 528" marker-end="url(#arrow-lime)"/>
+  <text class="edge-label" x="910" y="494" text-anchor="middle">3. on failure</text>
+  <path class="edge-sync" d="M838 590 H752" marker-end="url(#arrow-lime)"/>
+  <text class="edge-label" x="795" y="582" text-anchor="middle">retry</text>
+
+  <!-- Platform & backend -->
+  <rect class="band" x="10" y="660" width="1180" height="150" rx="18"/>
+  <text class="band-label" x="34" y="690">PLATFORM &amp; BACKEND</text>
+  <rect class="box" x="60" y="704" width="300" height="88" rx="14"/>
+  <text class="title" x="210" y="740" text-anchor="middle">AlarmManager</text>
+  <text class="sub" x="210" y="767" text-anchor="middle">local reminder notifications</text>
+
+  <rect class="box-external" x="450" y="704" width="300" height="88" rx="14"/>
+  <text class="title" x="600" y="740" text-anchor="middle">Tasky REST API</text>
+  <text class="sub" x="600" y="767" text-anchor="middle">agenda · auth · photo upload (S3)</text>
+  <path class="edge" d="M600 624 V702" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="840" y="704" width="300" height="88" rx="14"/>
+  <text class="title" x="990" y="740" text-anchor="middle">DataStore + Keystore</text>
+  <text class="sub" x="990" y="767" text-anchor="middle">AES-encrypted session tokens</text>
+</svg>

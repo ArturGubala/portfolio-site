@@ -126,6 +126,7 @@ export const SITE_CONTENT: SiteContent = {
     projectDetailSource: "Source Code",
     projectDetailDownload: "Download",
     projectDetailScreenshots: "Screenshots",
+    projectDetailDiagrams: "Diagrams",
   },
   about: {
     description: `
