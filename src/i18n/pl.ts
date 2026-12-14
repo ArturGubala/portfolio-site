@@ -93,6 +93,15 @@ export const CONTENT_PL: SiteContent = {
       category: "mobile" as const,
       slug: "tasky",
     },
+    {
+      name: "ScribbleDash",
+      summary:
+        "Gra na Androida, w której przez 3 sekundy zapamiętujesz szkic, a potem rysujesz go z pamięci — z trzema trybami gry, punktacją i sklepem z nagrodami.",
+      linkSource: "https://github.com/ArturGubala/ScribbleDash",
+      image: "/projects/scribbledash/scribbledash-card.webp",
+      category: "mobile" as const,
+      slug: "scribbledash",
+    },
   ],
   ui: {
     heroCtaButton: "Skontaktuj się",
@@ -286,6 +295,54 @@ Komunikację sieciową obsługuje Ktor — z kluczem API i automatycznym odświe
 
 Zależności są wstrzykiwane przez Koin, a błędy modelowane typowanym wrapperem Result<T, DataError> i mapowane w UI na czytelne komunikaty.`,
       diagrams: ["/projects/tasky/tasky-architecture.svg"],
+    },
+    {
+      slug: "scribbledash",
+      name: "ScribbleDash",
+      summary:
+        "Gra na Androida, w której przez 3 sekundy zapamiętujesz szkic, a potem rysujesz go z pamięci — z trzema trybami gry, punktacją i sklepem z nagrodami.",
+      description: `ScribbleDash to natywna gra na Androida, która sprawdza pamięć wzrokową i precyzję rysowania. Na początku rundy gracz przez 3 sekundy widzi prosty szkic — jeden z 34 wzorów, np. helikopter, kota albo rakietę — a gdy obrazek zniknie, rysuje go palcem z pamięci. Aplikacja porównuje rysunek ze wzorem i od razu pokazuje wynik procentowy, ocenę od „Oops” do „Woohoo!” oraz oba rysunki obok siebie.
+
+Gra ma trzy tryby: One Round Wonder (jedna runda nastawiona na dokładność), Speed Draw (jak najwięcej rysunków w 45 sekund — liczą się te z wynikiem co najmniej 40%) i Endless Mode (kolejne rysunki tak długo, jak wynik nie spadnie poniżej 70%). Przed startem wybiera się poziom trudności — Beginner, Challenging albo Master — od którego zależy, jak dokładnie trzeba trafić w linie wzoru. Na płótnie można cofać i ponawiać do 5 ostatnich ruchów.
+
+Za każdą rundę gracz dostaje monety — tym więcej, im lepszy wynik i wyższy poziom trudności. Wydaje je w sklepie na kolory pisaka (w tym tęczowy gradient) i tła płótna (kolory oraz tekstury drewna i papieru) w kategoriach Basic, Premium i Legendary. Wybrane przedmioty od razu zmieniają wygląd płótna w grze. Ekran statystyk zbiera rekordy z trybów Speed Draw i Endless — najwyższą dokładność i największą liczbę rysunków — a nowy rekord jest wyróżniany w podsumowaniu rozgrywki. Cały postęp zapisuje się lokalnie na urządzeniu.`,
+      image: "/projects/scribbledash/scribbledash-cover.webp",
+      category: "mobile" as const,
+      linkSource: "https://github.com/ArturGubala/ScribbleDash",
+      screenshots: [
+        "/projects/scribbledash/01-home.webp",
+        "/projects/scribbledash/02-preview.webp",
+        "/projects/scribbledash/03-drawing.webp",
+        "/projects/scribbledash/04-result.webp",
+        "/projects/scribbledash/05-speed-draw.webp",
+        "/projects/scribbledash/06-summary.webp",
+        "/projects/scribbledash/07-statistics.webp",
+        "/projects/scribbledash/08-shop.webp",
+      ],
+      techStack: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Compose Canvas",
+        "Coroutines & Flow",
+        "MVI",
+        "Room",
+        "Koin",
+        "Navigation Compose",
+        "Kotlinx Serialization",
+        "Android Graphics (Path, Bitmap)",
+      ],
+      architecture: `Aplikacja jest podzielona według funkcjonalności (home, gameplay, statistics, shop), z rozdzieleniem warstw prezentacji, domeny i danych. Warstwa prezentacji wykorzystuje wzorzec MVI: każdy ekran ma ViewModel, który udostępnia niemutowalny stan przez StateFlow, przyjmuje akcje użytkownika i emituje jednorazowe zdarzenia (np. nawigację) przez Channel. Interfejs powstał w całości w Jetpack Compose — z własnymi komponentami, typografią i kolorami na bazie Material 3. Ekrany rozgrywki, wyniku i podsumowania należą do zagnieżdżonego grafu nawigacji i współdzielą jeden ViewModel, a trasy z parametrami (tryb gry, poziom trudności) są typowane dzięki Kotlinx Serialization.
+
+Rysowanie odbywa się na Canvas w Compose: gesty przeciągania trafiają do stanu jako listy punktów, a linie są wygładzane krzywymi kwadratowymi. Cofanie i ponawianie działa na dwóch stosach ograniczonych do 5 kroków. Wzory to wektorowe pliki XML, które aplikacja sama parsuje (XmlPullParser + PathParser) do obiektów Path i skaluje do rozmiaru płótna.
+
+Ocena rysunku jest liczona w tle na Dispatchers.Default. Oba rysunki są normalizowane do wspólnej przestrzeni 500 × 500 px i rasteryzowane do bitmap: wzór grubą linią, której szerokość zależy od poziomu trudności, a rysunek gracza cienką. Wynik to odsetek pikseli gracza, które trafiają w obrys wzoru (z tolerancją jednego piksela) — dzięki normalizacji nie ma znaczenia, w którym miejscu płótna ani w jakiej skali powstał rysunek. Na tej podstawie wyliczana jest ocena i liczba monet (mnożnik 0,5 / 1 / 1,75 dla kolejnych poziomów trudności).
+
+Statystyki, portfel monet i przedmioty sklepu przechowuje Room. Baza jest wypełniana przy pierwszym uruchomieniu (30 przedmiotów, rekordy statystyk i pusty portfel), a sklep obserwuje saldo i listy przedmiotów jako Flow, więc zakup od razu odświeża interfejs. Repozytoria są ukryte za interfejsami domeny, a zależności wstrzykuje Koin. Odliczanie podglądu i limitu czasu w Speed Draw obsługuje własny timer oparty na korutynach, który pauzuje na czas podglądu kolejnego wzoru.`,
+      diagrams: [
+        "/projects/scribbledash/scribbledash-architecture.svg",
+        "/projects/scribbledash/scribbledash-scoring.svg",
+      ],
     },
   ],
   about: {

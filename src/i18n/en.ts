@@ -92,6 +92,15 @@ export const CONTENT_EN: SiteContent = {
       category: "mobile" as const,
       slug: "tasky",
     },
+    {
+      name: "ScribbleDash",
+      summary:
+        "An Android drawing game: memorise a sketch shown for 3 seconds, then redraw it from memory — with three game modes, scoring and a rewards shop.",
+      linkSource: "https://github.com/ArturGubala/ScribbleDash",
+      image: "/projects/scribbledash/scribbledash-card.webp",
+      category: "mobile" as const,
+      slug: "scribbledash",
+    },
   ],
   ui: {
     heroCtaButton: "Get in Touch",
@@ -285,6 +294,54 @@ Networking is handled by Ktor, with an API key and automatic Bearer token refres
 
 Dependencies are injected with Koin, and errors are modelled with a typed Result<T, DataError> wrapper that the UI maps to readable messages.`,
       diagrams: ["/projects/tasky/tasky-architecture.svg"],
+    },
+    {
+      slug: "scribbledash",
+      name: "ScribbleDash",
+      summary:
+        "An Android drawing game: memorise a sketch shown for 3 seconds, then redraw it from memory — with three game modes, scoring and a rewards shop.",
+      description: `ScribbleDash is a native Android game that tests visual memory and drawing precision. At the start of each round the player sees a simple sketch for 3 seconds — one of 34 templates, such as a helicopter, a cat or a rocket — and once it disappears, redraws it from memory with a finger. The app compares the drawing with the template and immediately shows a percentage score, a rating from "Oops" to "Woohoo!" and both drawings side by side.
+
+There are three game modes: One Round Wonder (a single round focused on accuracy), Speed Draw (as many drawings as possible in 45 seconds — only those scoring at least 40% count) and Endless Mode (keep drawing for as long as the score stays at 70% or more). Before starting, the player picks a difficulty level — Beginner, Challenging or Master — which decides how precisely the lines of the template have to be hit. The canvas supports undo and redo for the last 5 moves.
+
+Every round earns coins — the better the score and the higher the difficulty, the more coins. They can be spent in the shop on pen colours (including a rainbow gradient) and canvas backgrounds (colours plus wood and paper textures) in Basic, Premium and Legendary tiers. Selected items immediately change how the canvas looks in the game. The statistics screen keeps records for Speed Draw and Endless — the highest accuracy and the most drawings — and a new record is highlighted on the game summary. All progress is stored locally on the device.`,
+      image: "/projects/scribbledash/scribbledash-cover.webp",
+      category: "mobile" as const,
+      linkSource: "https://github.com/ArturGubala/ScribbleDash",
+      screenshots: [
+        "/projects/scribbledash/01-home.webp",
+        "/projects/scribbledash/02-preview.webp",
+        "/projects/scribbledash/03-drawing.webp",
+        "/projects/scribbledash/04-result.webp",
+        "/projects/scribbledash/05-speed-draw.webp",
+        "/projects/scribbledash/06-summary.webp",
+        "/projects/scribbledash/07-statistics.webp",
+        "/projects/scribbledash/08-shop.webp",
+      ],
+      techStack: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Compose Canvas",
+        "Coroutines & Flow",
+        "MVI",
+        "Room",
+        "Koin",
+        "Navigation Compose",
+        "Kotlinx Serialization",
+        "Android Graphics (Path, Bitmap)",
+      ],
+      architecture: `The app is organised by feature (home, gameplay, statistics, shop), with separate presentation, domain and data layers. The presentation layer uses the MVI pattern: every screen has a ViewModel that exposes immutable state via StateFlow, receives user actions and emits one-off events (such as navigation) through a Channel. The UI is written entirely in Jetpack Compose, with custom components, typography and colours built on Material 3. The gameplay, result and summary screens belong to a nested navigation graph and share a single ViewModel, and routes with arguments (game mode, difficulty level) are type-safe thanks to Kotlinx Serialization.
+
+Drawing happens on a Compose Canvas: drag gestures are stored in the state as lists of points, and lines are smoothed with quadratic curves. Undo and redo work on two stacks capped at 5 steps. The templates are vector XML files that the app parses itself (XmlPullParser + PathParser) into Path objects and scales to the canvas size.
+
+Scoring runs in the background on Dispatchers.Default. Both drawings are normalised to a shared 500 × 500 px space and rasterised into bitmaps: the template with a thick line whose width depends on the difficulty level, and the player's drawing with a thin one. The score is the share of the player's pixels that hit the template's outline (with a one-pixel tolerance) — thanks to normalisation it does not matter where on the canvas or at what scale the drawing was made. The rating and the coin reward (a 0.5 / 1 / 1.75 multiplier for the respective difficulty levels) are derived from that score.
+
+Statistics, the coin wallet and shop items are stored in Room. The database is seeded on first launch (30 items, statistics records and an empty wallet), and the shop observes the balance and item lists as Flows, so a purchase refreshes the UI right away. Repositories are hidden behind domain interfaces, and dependencies are injected with Koin. The preview countdown and the Speed Draw time limit are handled by a custom coroutine-based timer that pauses while the next template is being previewed.`,
+      diagrams: [
+        "/projects/scribbledash/scribbledash-architecture.svg",
+        "/projects/scribbledash/scribbledash-scoring.svg",
+      ],
     },
   ],
   about: {

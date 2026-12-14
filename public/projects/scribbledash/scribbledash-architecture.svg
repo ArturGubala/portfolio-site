@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fa852c"/>
+    </marker>
+  </defs>
+
+  <style>
+    .band { fill: #ffffff; fill-opacity: 0.025; stroke: #94a3b8; stroke-opacity: 0.18; }
+    .band-label { fill: #94a3b8; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+    .box { fill: #1c232d; stroke: #94a3b8; stroke-opacity: 0.4; stroke-width: 1.5; }
+    .box-accent { fill: #1c232d; stroke: #fa852c; stroke-opacity: 0.85; stroke-width: 1.5; }
+    .box-di { fill: #1c232d; stroke: #ab5cfa; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .title { fill: #e2e8f0; font-size: 25px; font-weight: 600; }
+    .sub { fill: #94a3b8; font-size: 18px; }
+    .edge { stroke: #94a3b8; stroke-width: 2; fill: none; }
+    .edge-accent { stroke: #fa852c; stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+    .edge-label { fill: #94a3b8; font-size: 16px; }
+  </style>
+
+  <rect width="1200" height="690" rx="20" fill="#151c24"/>
+
+  <!-- Presentation -->
+  <rect class="band" x="10" y="10" width="1180" height="190" rx="18"/>
+  <text class="band-label" x="34" y="40">PRESENTATION</text>
+  <rect class="box" x="60" y="62" width="440" height="112" rx="14"/>
+  <text class="title" x="280" y="100" text-anchor="middle">Jetpack Compose UI</text>
+  <text class="sub" x="280" y="128" text-anchor="middle">Home · Difficulty · Statistics · Shop</text>
+  <text class="sub" x="280" y="154" text-anchor="middle">Gameplay → Result → Summary (nested graph)</text>
+  <rect class="box" x="700" y="62" width="440" height="112" rx="14"/>
+  <text class="title" x="920" y="100" text-anchor="middle">ViewModel (MVI)</text>
+  <text class="sub" x="920" y="128" text-anchor="middle">StateFlow state · actions · one-off events</text>
+  <text class="sub" x="920" y="154" text-anchor="middle">one ViewModel shared by the gameplay graph</text>
+  <path class="edge" d="M502 102 H698" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="600" y="94" text-anchor="middle">Action</text>
+  <path class="edge" d="M698 136 H502" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="600" y="156" text-anchor="middle">State</text>
+
+  <!-- Domain -->
+  <rect class="band" x="10" y="220" width="1180" height="130" rx="18"/>
+  <text class="band-label" x="34" y="250">DOMAIN &amp; GAME LOGIC</text>
+  <rect class="box" x="60" y="264" width="680" height="70" rx="14"/>
+  <text class="title" x="400" y="294" text-anchor="middle">Statistics · Wallet · ShopItem</text>
+  <text class="sub" x="400" y="320" text-anchor="middle">domain models · repository interfaces</text>
+  <path class="edge" d="M780 176 L560 262" marker-end="url(#arrow)"/>
+
+  <rect class="box-accent" x="800" y="264" width="340" height="70" rx="14"/>
+  <text class="title" x="970" y="294" text-anchor="middle">Drawing engine</text>
+  <text class="sub" x="970" y="320" text-anchor="middle">vector parsing · bitmap scoring</text>
+  <path class="edge-accent" d="M970 176 V262" marker-end="url(#arrow-accent)"/>
+  <text class="edge-label" x="982" y="226">score</text>
+
+  <!-- Data -->
+  <rect class="band" x="10" y="370" width="1180" height="310" rx="18"/>
+  <text class="band-label" x="34" y="400">DATA &amp; RESOURCES</text>
+  <rect class="box" x="60" y="414" width="680" height="84" rx="14"/>
+  <text class="title" x="400" y="450" text-anchor="middle">Repositories</text>
+  <text class="sub" x="400" y="477" text-anchor="middle">entity ↔ domain mappers · Flow for coins and shop items</text>
+  <path class="edge" d="M400 336 V412" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="60" y="560" width="680" height="100" rx="14"/>
+  <text class="title" x="400" y="598" text-anchor="middle">Room database</text>
+  <text class="sub" x="400" y="626" text-anchor="middle">statistics · wallet · shop_items (30 items)</text>
+  <text class="sub" x="400" y="650" text-anchor="middle">pre-populated on first launch</text>
+  <path class="edge" d="M400 500 V558" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="800" y="414" width="340" height="84" rx="14"/>
+  <text class="title" x="970" y="450" text-anchor="middle">res/raw/*.xml</text>
+  <text class="sub" x="970" y="477" text-anchor="middle">34 vector reference sketches</text>
+  <path class="edge-accent" d="M970 412 V336" marker-end="url(#arrow-accent)"/>
+
+  <rect class="box-di" x="800" y="560" width="340" height="100" rx="14"/>
+  <text class="title" x="970" y="598" text-anchor="middle">Koin</text>
+  <text class="sub" x="970" y="626" text-anchor="middle">feature ViewModel modules</text>
+  <text class="sub" x="970" y="650" text-anchor="middle">+ data module (DB, DAOs, repos)</text>
+</svg>

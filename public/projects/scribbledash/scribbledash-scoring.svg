@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fa852c"/>
+    </marker>
+  </defs>
+
+  <style>
+    .band { fill: #ffffff; fill-opacity: 0.025; stroke: #94a3b8; stroke-opacity: 0.18; }
+    .band-label { fill: #94a3b8; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+    .box { fill: #1c232d; stroke: #94a3b8; stroke-opacity: 0.4; stroke-width: 1.5; }
+    .box-accent { fill: #1c232d; stroke: #fa852c; stroke-opacity: 0.85; stroke-width: 1.5; }
+    .box-store { fill: #1c232d; stroke: #ab5cfa; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .title { fill: #e2e8f0; font-size: 22px; font-weight: 600; }
+    .sub { fill: #94a3b8; font-size: 16px; }
+    .edge { stroke: #94a3b8; stroke-width: 2; fill: none; }
+    .edge-accent { stroke: #fa852c; stroke-width: 2; fill: none; }
+    .edge-label { fill: #94a3b8; font-size: 15px; }
+  </style>
+
+  <rect width="1200" height="700" rx="20" fill="#151c24"/>
+
+  <!-- Inputs -->
+  <rect class="band" x="10" y="10" width="1180" height="330" rx="18"/>
+  <text class="band-label" x="34" y="40">PREPARE BOTH DRAWINGS</text>
+
+  <!-- Reference row -->
+  <text class="edge-label" x="40" y="74">REFERENCE</text>
+  <rect class="box" x="40" y="86" width="250" height="88" rx="14"/>
+  <text class="title" x="165" y="122" text-anchor="middle">Vector XML</text>
+  <text class="sub" x="165" y="150" text-anchor="middle">1 of 34 sketches, shown 3 s</text>
+
+  <rect class="box" x="330" y="86" width="250" height="88" rx="14"/>
+  <text class="title" x="455" y="122" text-anchor="middle">Path + bounds</text>
+  <text class="sub" x="455" y="150" text-anchor="middle">XmlPullParser · PathParser</text>
+
+  <rect class="box" x="620" y="86" width="250" height="88" rx="14"/>
+  <text class="title" x="745" y="122" text-anchor="middle">Normalise</text>
+  <text class="sub" x="745" y="150" text-anchor="middle">fit to 500 × 500, centred</text>
+
+  <rect class="box-accent" x="910" y="86" width="250" height="88" rx="14"/>
+  <text class="title" x="1035" y="122" text-anchor="middle">Thick bitmap</text>
+  <text class="sub" x="1035" y="150" text-anchor="middle">stroke 3 px × 15 / 7 / 4</text>
+
+  <path class="edge" d="M292 130 H328" marker-end="url(#arrow)"/>
+  <path class="edge" d="M582 130 H618" marker-end="url(#arrow)"/>
+  <path class="edge" d="M872 130 H908" marker-end="url(#arrow)"/>
+
+  <!-- Player row -->
+  <text class="edge-label" x="40" y="226">PLAYER</text>
+  <rect class="box" x="40" y="238" width="250" height="88" rx="14"/>
+  <text class="title" x="165" y="274" text-anchor="middle">Touch strokes</text>
+  <text class="sub" x="165" y="302" text-anchor="middle">drag gestures · undo / redo</text>
+
+  <rect class="box" x="330" y="238" width="250" height="88" rx="14"/>
+  <text class="title" x="455" y="274" text-anchor="middle">Path + bounds</text>
+  <text class="sub" x="455" y="302" text-anchor="middle">List&lt;Offset&gt; → Path</text>
+
+  <rect class="box" x="620" y="238" width="250" height="88" rx="14"/>
+  <text class="title" x="745" y="274" text-anchor="middle">Normalise</text>
+  <text class="sub" x="745" y="302" text-anchor="middle">fit to 500 × 500, centred</text>
+
+  <rect class="box" x="910" y="238" width="250" height="88" rx="14"/>
+  <text class="title" x="1035" y="274" text-anchor="middle">Thin bitmap</text>
+  <text class="sub" x="1035" y="302" text-anchor="middle">stroke 3 px</text>
+
+  <path class="edge" d="M292 282 H328" marker-end="url(#arrow)"/>
+  <path class="edge" d="M582 282 H618" marker-end="url(#arrow)"/>
+  <path class="edge" d="M872 282 H908" marker-end="url(#arrow)"/>
+
+  <text class="edge-label" x="1035" y="200" text-anchor="middle">Beginner / Challenging / Master</text>
+
+  <!-- Compare -->
+  <rect class="band" x="10" y="360" width="1180" height="150" rx="18"/>
+  <text class="band-label" x="34" y="390">COMPARE · Dispatchers.Default</text>
+  <rect class="box-accent" x="300" y="404" width="600" height="88" rx="14"/>
+  <text class="title" x="600" y="440" text-anchor="middle">Pixel coverage</text>
+  <text class="sub" x="600" y="468" text-anchor="middle">% of player pixels that hit the reference outline (±1 px)</text>
+  <path class="edge-accent" d="M1162 130 H1176 V430 H902" marker-end="url(#arrow-accent)"/>
+  <path class="edge-accent" d="M1035 328 V466 H902" marker-end="url(#arrow-accent)"/>
+
+  <!-- Results -->
+  <rect class="band" x="10" y="530" width="1180" height="160" rx="18"/>
+  <text class="band-label" x="34" y="560">RESULT</text>
+  <rect class="box" x="60" y="578" width="320" height="92" rx="14"/>
+  <text class="title" x="220" y="614" text-anchor="middle">Rating</text>
+  <text class="sub" x="220" y="642" text-anchor="middle">Oops · Meh · Good · Great · Woohoo!</text>
+
+  <rect class="box" x="440" y="578" width="320" height="92" rx="14"/>
+  <text class="title" x="600" y="614" text-anchor="middle">Coins</text>
+  <text class="sub" x="600" y="642" text-anchor="middle">score tier × 0.5 / 1 / 1.75</text>
+
+  <rect class="box-store" x="820" y="578" width="320" height="92" rx="14"/>
+  <text class="title" x="980" y="614" text-anchor="middle">Room</text>
+  <text class="sub" x="980" y="642" text-anchor="middle">wallet · best accuracy &amp; count</text>
+
+  <path class="edge" d="M500 494 L240 576" marker-end="url(#arrow)"/>
+  <path class="edge" d="M600 494 V576" marker-end="url(#arrow)"/>
+  <path class="edge" d="M700 494 L960 576" marker-end="url(#arrow)"/>
+</svg>
