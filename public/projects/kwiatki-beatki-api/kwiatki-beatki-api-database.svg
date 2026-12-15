@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e0a98a"/>
+    </marker>
+  </defs>
+
+  <style>
+    .band { fill: #ffffff; fill-opacity: 0.025; stroke: #94a3b8; stroke-opacity: 0.18; }
+    .band-label { fill: #94a3b8; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+    .box { fill: #1c232d; stroke: #94a3b8; stroke-opacity: 0.4; stroke-width: 1.5; }
+    .box-accent { fill: #1c232d; stroke: #e0a98a; stroke-opacity: 0.85; stroke-width: 1.5; }
+    .title { fill: #e2e8f0; font-size: 20px; font-weight: 600; }
+    .sub { fill: #94a3b8; font-size: 15px; }
+    .edge { stroke: #94a3b8; stroke-width: 2; fill: none; }
+    .edge-accent { stroke: #e0a98a; stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+    .edge-label { fill: #94a3b8; font-size: 15px; }
+  </style>
+
+  <rect width="1200" height="710" rx="20" fill="#151c24"/>
+
+  <rect class="band" x="10" y="10" width="696" height="630" rx="18"/>
+  <text class="band-label" x="34" y="42">DOCUMENTS</text>
+  <rect class="band" x="732" y="10" width="458" height="630" rx="18"/>
+  <text class="band-label" x="756" y="42">ITEM CATALOGUE</text>
+
+  <rect class="box" x="30" y="62" width="180" height="84" rx="14"/>
+  <text class="title" x="120" y="101.5" text-anchor="middle">Role</text>
+  <text class="sub" x="120" y="124.5" text-anchor="middle">Admin · Manager · User</text>
+  <rect class="box" x="30" y="178" width="180" height="84" rx="14"/>
+  <text class="title" x="120" y="217.5" text-anchor="middle">User</text>
+  <text class="sub" x="120" y="240.5" text-anchor="middle">email, password hash</text>
+  <rect class="box" x="30" y="294" width="180" height="84" rx="14"/>
+  <text class="title" x="120" y="333.5" text-anchor="middle">DocumentType</text>
+  <text class="sub" x="120" y="356.5" text-anchor="middle">name, abbreviation</text>
+  <rect class="box" x="30" y="410" width="180" height="84" rx="14"/>
+  <text class="title" x="120" y="449.5" text-anchor="middle">TradePartner</text>
+  <text class="sub" x="120" y="472.5" text-anchor="middle">supplier details</text>
+  <rect class="box" x="30" y="526" width="180" height="84" rx="14"/>
+  <text class="title" x="120" y="565.5" text-anchor="middle">Warehouse</text>
+  <text class="sub" x="120" y="588.5" text-anchor="middle">name, code</text>
+  <rect class="box-accent" x="268" y="246" width="180" height="180" rx="14"/>
+  <text class="title" x="358" y="291.5" text-anchor="middle">Document</text>
+  <text class="sub" x="358" y="314.5" text-anchor="middle">full number</text>
+  <text class="sub" x="358" y="335.5" text-anchor="middle">number in month</text>
+  <text class="sub" x="358" y="356.5" text-anchor="middle">created / updated</text>
+  <text class="sub" x="358" y="377.5" text-anchor="middle">warehouse from / to</text>
+  <text class="sub" x="358" y="398.5" text-anchor="middle">remarks</text>
+  <rect class="box-accent" x="506" y="281" width="180" height="110" rx="14"/>
+  <text class="title" x="596" y="323" text-anchor="middle">Line</text>
+  <text class="sub" x="596" y="346" text-anchor="middle">quantity</text>
+  <text class="sub" x="596" y="367" text-anchor="middle">remarks</text>
+  <rect class="box-accent" x="752" y="246" width="180" height="180" rx="14"/>
+  <text class="title" x="842" y="312.5" text-anchor="middle">Item</text>
+  <text class="sub" x="842" y="335.5" text-anchor="middle">stock code</text>
+  <text class="sub" x="842" y="356.5" text-anchor="middle">name, alias</text>
+  <text class="sub" x="842" y="377.5" text-anchor="middle">barcode</text>
+  <rect class="box" x="752" y="526" width="180" height="84" rx="14"/>
+  <text class="title" x="842" y="565.5" text-anchor="middle">ItemProperty</text>
+  <text class="sub" x="842" y="588.5" text-anchor="middle">value</text>
+  <rect class="box" x="990" y="62" width="180" height="84" rx="14"/>
+  <text class="title" x="1080" y="101.5" text-anchor="middle">ItemType</text>
+  <text class="sub" x="1080" y="124.5" text-anchor="middle">name</text>
+  <rect class="box" x="990" y="178" width="180" height="84" rx="14"/>
+  <text class="title" x="1080" y="217.5" text-anchor="middle">BulkPack</text>
+  <text class="sub" x="1080" y="240.5" text-anchor="middle">multipack, carton</text>
+  <rect class="box" x="990" y="294" width="180" height="84" rx="14"/>
+  <text class="title" x="1080" y="333.5" text-anchor="middle">Producer</text>
+  <text class="sub" x="1080" y="356.5" text-anchor="middle">contact details</text>
+  <rect class="box" x="990" y="410" width="180" height="84" rx="14"/>
+  <text class="title" x="1080" y="449.5" text-anchor="middle">MeasurementUnit</text>
+  <text class="sub" x="1080" y="472.5" text-anchor="middle">pcs, kg</text>
+  <rect class="box" x="990" y="526" width="180" height="84" rx="14"/>
+  <text class="title" x="1080" y="565.5" text-anchor="middle">Property</text>
+  <text class="sub" x="1080" y="588.5" text-anchor="middle">height, width, …</text>
+  <path class="edge" d="M120 178 V148" marker-end="url(#arrow)"/>
+  <path class="edge" d="M268 276 H246 V220 H212" marker-end="url(#arrow)"/>
+  <path class="edge" d="M268 336 H212" marker-end="url(#arrow)"/>
+  <path class="edge" d="M268 372 H246 V452 H212" marker-end="url(#arrow)"/>
+  <path class="edge" d="M328 426 V556 H212" marker-end="url(#arrow)"/>
+  <path class="edge" d="M378 426 V582 H212" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="318" y="546" text-anchor="end">from</text>
+  <text class="edge-label" x="318" y="601" text-anchor="end">to</text>
+  <path class="edge-accent" d="M506 336 H450" marker-end="url(#arrow-accent)"/>
+  <path class="edge" d="M686 336 H750" marker-end="url(#arrow)"/>
+  <path class="edge" d="M932 276 H954 V104 H988" marker-end="url(#arrow)"/>
+  <path class="edge" d="M932 306 H968 V220 H988" marker-end="url(#arrow)"/>
+  <path class="edge" d="M932 336 H988" marker-end="url(#arrow)"/>
+  <path class="edge" d="M932 372 H968 V452 H988" marker-end="url(#arrow)"/>
+  <path class="edge" d="M842 526 V428" marker-end="url(#arrow)"/>
+  <path class="edge" d="M932 568 H988" marker-end="url(#arrow)"/>
+
+  <path class="edge" d="M40 675 H84" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="96" y="680">foreign key — the referenced record cannot be deleted</text>
+  <path class="edge-accent" d="M560 675 H604" marker-end="url(#arrow-accent)"/>
+  <text class="edge-label" x="616" y="680">foreign key — lines are deleted with their document</text>
+</svg>

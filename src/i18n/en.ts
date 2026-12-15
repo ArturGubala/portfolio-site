@@ -101,6 +101,24 @@ export const CONTENT_EN: SiteContent = {
       category: "mobile" as const,
       slug: "scribbledash",
     },
+    {
+      name: "KwiatkiBeatkiAPI",
+      summary:
+        "An ASP.NET Core REST API for stock management — with JWT sign-in, user roles and PDF document generation.",
+      linkSource: "https://github.com/ArturGubala/KwiatkiBeatkiAPI",
+      image: "/projects/kwiatki-beatki-api/kwiatki-beatki-api-card.webp",
+      category: "backend" as const,
+      slug: "kwiatki-beatki-api",
+    },
+    {
+      name: "Battle City Clone",
+      summary:
+        "A clone of the NES classic Battle City, written in Python with Pygame — with destructible walls and a computer-controlled enemy.",
+      linkSource: "https://github.com/ArturGubala/Battle-City-Clone",
+      image: "/projects/battle-city-clone/battle-city-clone-card.webp",
+      category: "other" as const,
+      slug: "battle-city-clone",
+    },
   ],
   ui: {
     heroCtaButton: "Get in Touch",
@@ -140,6 +158,13 @@ export const CONTENT_EN: SiteContent = {
     projectDetailDownload: "Download",
     projectDetailScreenshots: "Screenshots",
     projectDetailDiagrams: "Diagrams",
+    gallery: {
+      close: "Close gallery",
+      previous: "Previous image",
+      next: "Next image",
+      enterFullscreen: "Full screen",
+      exitFullscreen: "Exit full screen",
+    },
   },
   projectDetails: [
     {
@@ -343,13 +368,77 @@ Statistics, the coin wallet and shop items are stored in Room. The database is s
         "/projects/scribbledash/scribbledash-scoring.svg",
       ],
     },
+    {
+      slug: "kwiatki-beatki-api",
+      name: "KwiatkiBeatkiAPI",
+      summary:
+        "An ASP.NET Core REST API for stock management — with JWT sign-in, user roles and PDF document generation.",
+      description: `KwiatkiBeatkiAPI is a backend for managing items and stock documents. It exposes a REST API that a web or mobile app can use.
+
+It covers item and producer records, documents with automatic numbering and PDF printouts. Access is based on sign-in and user roles, and the whole API is documented in Swagger.`,
+      image: "/projects/kwiatki-beatki-api/kwiatki-beatki-api-cover.webp",
+      category: "backend" as const,
+      linkSource: "https://github.com/ArturGubala/KwiatkiBeatkiAPI",
+      screenshots: [
+        "/projects/kwiatki-beatki-api/01-swagger.webp",
+        "/projects/kwiatki-beatki-api/02-login.webp",
+        "/projects/kwiatki-beatki-api/03-new-document.webp",
+        "/projects/kwiatki-beatki-api/04-document-pdf.webp",
+      ],
+      techStack: [
+        "C#",
+        ".NET 6",
+        "ASP.NET Core Web API",
+        "Entity Framework Core",
+        "SQL Server",
+        "JWT",
+        "FluentValidation",
+        "AutoMapper",
+        "QuestPDF",
+        "Swagger / OpenAPI",
+        "API Versioning",
+        "NLog",
+      ],
+      architecture: `The application is split into controllers, services and a data layer. The logic lives in services, and clients receive DTOs instead of database entities. Data is stored in SQL Server and handled by Entity Framework Core with migrations.
+
+Access is secured with JWTs, with token refresh and roles. Input is checked by FluentValidation, and all other errors are caught by a shared middleware that turns them into the right HTTP status codes.`,
+      diagrams: [
+        "/projects/kwiatki-beatki-api/kwiatki-beatki-api-architecture.svg",
+        "/projects/kwiatki-beatki-api/kwiatki-beatki-api-database.svg",
+      ],
+    },
+    {
+      slug: "battle-city-clone",
+      name: "Battle City Clone",
+      summary:
+        "A clone of the NES classic Battle City, written in Python with Pygame — with destructible walls and a computer-controlled enemy.",
+      description: `Battle City Clone is a simplified version of the well-known tank game. The player drives around a stage full of brick walls, shoots and fights an enemy that moves on its own.
+
+Walls can be destroyed with bullets, while the steel border of the stage is unbreakable. Tank movement is animated, and the game gently helps the player line up with narrow gaps when turning.`,
+      image: "/projects/battle-city-clone/battle-city-clone-cover.webp",
+      category: "other" as const,
+      linkSource: "https://github.com/ArturGubala/Battle-City-Clone",
+      screenshots: [
+        "/projects/battle-city-clone/01-stage.webp",
+        "/projects/battle-city-clone/02-shots.webp",
+        "/projects/battle-city-clone/03-base.webp",
+        "/projects/battle-city-clone/04-ruins.webp",
+      ],
+      techStack: ["Python 3.10", "Pygame 2", "Tiled"],
+      architecture: `The code is split in the spirit of MVC. The Game class runs the main game loop, ScreenHandler holds and draws the objects, and MoveController handles movement, shots and collisions.
+
+The stage is made of layers prepared in the Tiled editor and loaded from CSV files, so its layout can be changed without touching the code. The enemy detects obstacles around it and uses that to pick its next direction at random.`,
+      diagrams: [
+        "/projects/battle-city-clone/battle-city-clone-architecture.svg",
+      ],
+    },
   ],
   about: {
-    description: `Hi, I'm Artur — a developer who has been building software for businesses since 2021. I work mainly in C#, connecting ERP systems with applications that make everyday work genuinely easier: from reports and extensions, through integrations and REST APIs, to mobile apps for Android and iOS.
+    description: `Hi, I'm Artur. Nothing satisfies me more than watching a manual, time-consuming task turn into a few clicks — and that's exactly what I've been doing professionally since 2021. I work across every layer: from the database, through the backend, to the user interface. That way I see the whole solution, not just one piece of it.
 
-During more than four years at ArtexIT, I built solutions around the PCBiznes system — writing advanced queries, stored procedures and triggers in Firebird, developing dedicated modules and e-commerce integrations, and building mobile apps powered by the company's API. Today at Prospeo, I work with Comarch ERP and Microsoft SQL Server, creating reports, add-ons and dedicated applications.
+Before I start programming, I want to really understand the process I'm improving and the people who will use the result. I value simplicity, predictable behavior and code that's easy to come back to a year later.
 
-What I enjoy most is the moment a manual, time-consuming process turns into a few clicks. That's why, before writing any code, I make sure I understand how the business works and what its people actually need. I focus on solutions that are easy to use, perform well and are simple to extend.`,
+Outside of commercial projects, I'm growing as a native Android developer with Kotlin and Jetpack Compose — you'll find the results above, in the Mobile tab.`,
     image: "/artur-big.jpeg",
   },
 };

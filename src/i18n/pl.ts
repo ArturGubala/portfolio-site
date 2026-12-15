@@ -102,6 +102,24 @@ export const CONTENT_PL: SiteContent = {
       category: "mobile" as const,
       slug: "scribbledash",
     },
+    {
+      name: "KwiatkiBeatkiAPI",
+      summary:
+        "REST API w ASP.NET Core do obsługi magazynu — z logowaniem JWT, rolami użytkowników i generowaniem dokumentów PDF.",
+      linkSource: "https://github.com/ArturGubala/KwiatkiBeatkiAPI",
+      image: "/projects/kwiatki-beatki-api/kwiatki-beatki-api-card.webp",
+      category: "backend" as const,
+      slug: "kwiatki-beatki-api",
+    },
+    {
+      name: "Battle City Clone",
+      summary:
+        "Klon klasycznej gry Battle City z konsoli NES, napisany w Pythonie i Pygame — z niszczeniem murów i przeciwnikiem sterowanym przez komputer.",
+      linkSource: "https://github.com/ArturGubala/Battle-City-Clone",
+      image: "/projects/battle-city-clone/battle-city-clone-card.webp",
+      category: "other" as const,
+      slug: "battle-city-clone",
+    },
   ],
   ui: {
     heroCtaButton: "Skontaktuj się",
@@ -140,6 +158,13 @@ export const CONTENT_PL: SiteContent = {
     projectDetailDownload: "Pobierz",
     projectDetailScreenshots: "Zrzuty ekranu",
     projectDetailDiagrams: "Diagramy",
+    gallery: {
+      close: "Zamknij galerię",
+      previous: "Poprzedni obraz",
+      next: "Następny obraz",
+      enterFullscreen: "Pełny ekran",
+      exitFullscreen: "Zamknij pełny ekran",
+    },
   },
   projectDetails: [
     {
@@ -344,13 +369,77 @@ Statystyki, portfel monet i przedmioty sklepu przechowuje Room. Baza jest wypeł
         "/projects/scribbledash/scribbledash-scoring.svg",
       ],
     },
+    {
+      slug: "kwiatki-beatki-api",
+      name: "KwiatkiBeatkiAPI",
+      summary:
+        "REST API w ASP.NET Core do obsługi magazynu — z logowaniem JWT, rolami użytkowników i generowaniem dokumentów PDF.",
+      description: `KwiatkiBeatkiAPI to backend do zarządzania towarami i dokumentami magazynowymi. Udostępnia REST API, z którego może korzystać aplikacja webowa lub mobilna.
+
+Obejmuje kartoteki towarów i producentów, dokumenty z automatyczną numeracją oraz ich wydruk do PDF. Dostęp jest oparty na logowaniu i rolach użytkowników, a całe API jest opisane w Swaggerze.`,
+      image: "/projects/kwiatki-beatki-api/kwiatki-beatki-api-cover.webp",
+      category: "backend" as const,
+      linkSource: "https://github.com/ArturGubala/KwiatkiBeatkiAPI",
+      screenshots: [
+        "/projects/kwiatki-beatki-api/01-swagger.webp",
+        "/projects/kwiatki-beatki-api/02-login.webp",
+        "/projects/kwiatki-beatki-api/03-new-document.webp",
+        "/projects/kwiatki-beatki-api/04-document-pdf.webp",
+      ],
+      techStack: [
+        "C#",
+        ".NET 6",
+        "ASP.NET Core Web API",
+        "Entity Framework Core",
+        "SQL Server",
+        "JWT",
+        "FluentValidation",
+        "AutoMapper",
+        "QuestPDF",
+        "Swagger / OpenAPI",
+        "API Versioning",
+        "NLog",
+      ],
+      architecture: `Aplikacja jest podzielona na kontrolery, serwisy i warstwę danych. Logika jest w serwisach, a na zewnątrz trafiają modele DTO zamiast encji bazy. Dane są przechowywane w SQL Server i obsługiwane przez Entity Framework Core z migracjami.
+
+Dostęp zabezpieczają tokeny JWT z odświeżaniem i rolami. Dane wejściowe sprawdza FluentValidation, a pozostałe błędy przechwytuje wspólny middleware, który zamienia je na odpowiednie kody HTTP.`,
+      diagrams: [
+        "/projects/kwiatki-beatki-api/kwiatki-beatki-api-architecture.svg",
+        "/projects/kwiatki-beatki-api/kwiatki-beatki-api-database.svg",
+      ],
+    },
+    {
+      slug: "battle-city-clone",
+      name: "Battle City Clone",
+      summary:
+        "Klon klasycznej gry Battle City z konsoli NES, napisany w Pythonie i Pygame — z niszczeniem murów i przeciwnikiem sterowanym przez komputer.",
+      description: `Battle City Clone to uproszczona wersja znanej gry z czołgami. Gracz jeździ po planszy pełnej ceglanych murów, strzela i walczy z przeciwnikiem, który porusza się samodzielnie.
+
+Mury można niszczyć pociskami, a stalowa ramka planszy jest nie do przebicia. Ruch czołgów jest animowany, a przy skręcaniu gra delikatnie pomaga trafić w wąskie przejście.`,
+      image: "/projects/battle-city-clone/battle-city-clone-cover.webp",
+      category: "other" as const,
+      linkSource: "https://github.com/ArturGubala/Battle-City-Clone",
+      screenshots: [
+        "/projects/battle-city-clone/01-stage.webp",
+        "/projects/battle-city-clone/02-shots.webp",
+        "/projects/battle-city-clone/03-base.webp",
+        "/projects/battle-city-clone/04-ruins.webp",
+      ],
+      techStack: ["Python 3.10", "Pygame 2", "Tiled"],
+      architecture: `Kod jest podzielony w duchu MVC. Klasa Game prowadzi główną pętlę gry, ScreenHandler przechowuje i rysuje obiekty, a MoveController odpowiada za ruch, strzały i kolizje.
+
+Plansza składa się z warstw przygotowanych w edytorze Tiled i wczytywanych z plików CSV, więc jej układ można zmienić bez ruszania kodu. Przeciwnik wykrywa przeszkody wokół siebie i na tej podstawie losuje dalszy kierunek jazdy.`,
+      diagrams: [
+        "/projects/battle-city-clone/battle-city-clone-architecture.svg",
+      ],
+    },
   ],
   about: {
-    description: `Cześć, jestem Artur — programista, który od 2021 roku tworzy oprogramowanie dla firm. Na co dzień piszę w C# i łączę świat systemów ERP z aplikacjami, które realnie ułatwiają pracę: od raportów i rozszerzeń, przez integracje i REST API, aż po aplikacje mobilne na Androida i iOS.
+    description: `Cześć, jestem Artur. Najwięcej satysfakcji daje mi moment, w którym ręczna, czasochłonna czynność zamienia się w kilka kliknięć — i właśnie takimi rzeczami zajmuję się zawodowo od 2021 roku. Na co dzień pracuję na każdej warstwie: od bazy danych, przez backend, po interfejs użytkownika. Dzięki temu widzę całe rozwiązanie, a nie tylko jego fragment.
 
-Przez ponad cztery lata w ArtexIT rozwijałem rozwiązania wokół systemu PCBiznes — pisałem zaawansowane zapytania, procedury składowane i triggery w bazie Firebird, budowałem dedykowane moduły i integracje z platformami e-commerce oraz rozwijałem aplikacje mobilne korzystające z firmowego API. Obecnie w Prospeo pracuję z systemami Comarch ERP i Microsoft SQL Server, tworząc raporty, dodatki i dedykowane aplikacje.
+Zanim zacznę programować, chcę dobrze poznać proces, który mam poprawić, i ludzi, którzy będą z tego korzystać. Cenię prostotę, przewidywalne działanie i kod, do którego za rok łatwo wrócić.
 
-Najbardziej lubię moment, w którym ręczny, czasochłonny proces zamienia się w kilka kliknięć. Dlatego zanim zacznę pisać kod, staram się dobrze zrozumieć, jak działa firma i czego naprawdę potrzebują jej pracownicy. Stawiam na rozwiązania proste w obsłudze, wydajne i łatwe w dalszym rozwoju.`,
+Poza projektami komercyjnymi rozwijam się w natywnym Androidzie — Kotlin i Jetpack Compose. Efekty znajdziesz wyżej, w zakładce Mobile.`,
     image: "/artur-big.jpeg",
   },
 };

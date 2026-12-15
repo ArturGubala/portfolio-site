@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e0a98a"/>
+    </marker>
+  </defs>
+
+  <style>
+    .band { fill: #ffffff; fill-opacity: 0.025; stroke: #94a3b8; stroke-opacity: 0.18; }
+    .band-label { fill: #94a3b8; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+    .box { fill: #1c232d; stroke: #94a3b8; stroke-opacity: 0.4; stroke-width: 1.5; }
+    .box-accent { fill: #1c232d; stroke: #e0a98a; stroke-opacity: 0.85; stroke-width: 1.5; }
+    .box-side { fill: #1c232d; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .title { fill: #e2e8f0; font-size: 23px; font-weight: 600; }
+    .sub { fill: #94a3b8; font-size: 17px; }
+    .edge { stroke: #94a3b8; stroke-width: 2; fill: none; }
+    .edge-accent { stroke: #e0a98a; stroke-width: 2; fill: none; }
+    .edge-label { fill: #94a3b8; font-size: 16px; }
+  </style>
+
+  <rect width="1200" height="800" rx="20" fill="#151c24"/>
+
+  <!-- HTTP pipeline -->
+  <rect class="band" x="10" y="10" width="1180" height="310" rx="18"/>
+  <text class="band-label" x="34" y="40">HTTP PIPELINE</text>
+
+  <rect class="box-accent" x="40" y="62" width="330" height="92" rx="14"/>
+  <text class="title" x="205" y="100" text-anchor="middle">Error middleware</text>
+  <text class="sub" x="205" y="128" text-anchor="middle">exceptions → 400 / 404 / 422 / 500</text>
+
+  <rect class="box" x="435" y="62" width="330" height="92" rx="14"/>
+  <text class="title" x="600" y="100" text-anchor="middle">JWT authentication</text>
+  <text class="sub" x="600" y="128" text-anchor="middle">Bearer token · HS256</text>
+
+  <rect class="box" x="830" y="62" width="330" height="92" rx="14"/>
+  <text class="title" x="995" y="100" text-anchor="middle">Authorization</text>
+  <text class="sub" x="995" y="128" text-anchor="middle">Admin · Manager · User</text>
+
+  <path class="edge" d="M372 108 H433" marker-end="url(#arrow)"/>
+  <path class="edge" d="M767 108 H828" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="435" y="210" width="330" height="92" rx="14"/>
+  <text class="title" x="600" y="248" text-anchor="middle">FluentValidation</text>
+  <text class="sub" x="600" y="276" text-anchor="middle">DTO rules · also shown in Swagger</text>
+
+  <rect class="box" x="830" y="210" width="330" height="92" rx="14"/>
+  <text class="title" x="995" y="248" text-anchor="middle">Controllers</text>
+  <text class="sub" x="995" y="276" text-anchor="middle">/api/v1 · versioned routes</text>
+
+  <rect class="box-side" x="40" y="210" width="330" height="92" rx="14"/>
+  <text class="title" x="205" y="248" text-anchor="middle">Swagger UI</text>
+  <text class="sub" x="205" y="276" text-anchor="middle">OpenAPI docs for every endpoint</text>
+
+  <path class="edge" d="M920 156 L720 208" marker-end="url(#arrow)"/>
+  <path class="edge" d="M767 256 H828" marker-end="url(#arrow)"/>
+
+  <!-- Application -->
+  <rect class="band" x="10" y="340" width="1180" height="200" rx="18"/>
+  <text class="band-label" x="34" y="370">APPLICATION</text>
+
+  <rect class="box" x="830" y="400" width="330" height="112" rx="14"/>
+  <text class="title" x="995" y="438" text-anchor="middle">Services</text>
+  <text class="sub" x="995" y="466" text-anchor="middle">items · producers · documents</text>
+  <text class="sub" x="995" y="490" text-anchor="middle">tokens · signed-in user</text>
+  <path class="edge" d="M995 304 V398" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="435" y="400" width="330" height="112" rx="14"/>
+  <text class="title" x="600" y="438" text-anchor="middle">AutoMapper</text>
+  <text class="sub" x="600" y="466" text-anchor="middle">entity ↔ DTO</text>
+  <text class="sub" x="600" y="490" text-anchor="middle">one profile per resource</text>
+  <path class="edge" d="M828 440 H767" marker-end="url(#arrow)"/>
+
+  <rect class="box-accent" x="40" y="400" width="330" height="112" rx="14"/>
+  <text class="title" x="205" y="438" text-anchor="middle">QuestPDF</text>
+  <text class="sub" x="205" y="466" text-anchor="middle">header · line table · remarks</text>
+  <text class="sub" x="205" y="490" text-anchor="middle">signatures · page numbers</text>
+  <path class="edge-accent" d="M900 514 V528 H205 V514" marker-end="url(#arrow-accent)"/>
+
+  <!-- Data -->
+  <rect class="band" x="10" y="560" width="1180" height="230" rx="18"/>
+  <text class="band-label" x="34" y="590">DATA</text>
+
+  <rect class="box" x="830" y="640" width="330" height="112" rx="14"/>
+  <text class="title" x="995" y="678" text-anchor="middle">EF Core DbContext</text>
+  <text class="sub" x="995" y="706" text-anchor="middle">14 entities · migrations</text>
+  <text class="sub" x="995" y="730" text-anchor="middle">transaction when adding a document</text>
+  <path class="edge" d="M995 514 V638" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="435" y="640" width="330" height="112" rx="14"/>
+  <text class="title" x="600" y="678" text-anchor="middle">SQL Server</text>
+  <text class="sub" x="600" y="706" text-anchor="middle">foreign keys · unique indexes</text>
+  <text class="sub" x="600" y="730" text-anchor="middle">error 2601 → readable 422</text>
+  <path class="edge" d="M828 696 H767" marker-end="url(#arrow)"/>
+
+  <rect class="box-side" x="40" y="640" width="330" height="112" rx="14"/>
+  <text class="title" x="205" y="678" text-anchor="middle">Seeder</text>
+  <text class="sub" x="205" y="706" text-anchor="middle">runs on application start</text>
+  <text class="sub" x="205" y="730" text-anchor="middle">applies migrations · sample data</text>
+  <path class="edge" d="M372 696 H433" marker-end="url(#arrow)"/>
+</svg>

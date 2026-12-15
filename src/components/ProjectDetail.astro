@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import type { ProjectDetailProps } from "@types";
+import Gallery from "@components/Gallery.astro";
+import type { GalleryLabels, ProjectDetailProps } from "@types";
 import type { Locale } from "@i18n/utils";
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
   downloadLabel: string;
   screenshotsLabel: string;
   diagramsLabel: string;
+  galleryLabels: GalleryLabels;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   downloadLabel,
   screenshotsLabel,
   diagramsLabel,
+  galleryLabels,
 } = Astro.props;
 
 const backUrl = locale === "pl" ? "/" : "/en/";
@@ -174,8 +177,9 @@ const screenshotSize = isMobile
             {project.screenshots.map((screenshot, index) => (
               <a
                 href={screenshot}
-                target="_blank"
-                class="block overflow-hidden rounded-xl border border-neutral/20 transition-colors hover:border-neutral/40"
+                data-gallery={screenshotsLabel}
+                aria-haspopup="dialog"
+                class="block cursor-zoom-in overflow-hidden rounded-xl border border-neutral/20 transition-colors hover:border-neutral/40"
               >
                 <Image
                   src={screenshot}
@@ -244,8 +248,9 @@ const screenshotSize = isMobile
             {project.diagrams.map((diagram) => (
               <a
                 href={diagram}
-                target="_blank"
-                class="block overflow-hidden rounded-2xl border border-neutral/20 bg-[#1c232d]/50 p-4 transition-colors hover:border-neutral/40"
+                data-gallery={diagramsLabel}
+                aria-haspopup="dialog"
+                class="block cursor-zoom-in overflow-hidden rounded-2xl border border-neutral/20 bg-[#1c232d]/50 p-4 transition-colors hover:border-neutral/40"
               >
                 <Image
                   src={diagram}
@@ -262,3 +267,5 @@ const screenshotSize = isMobile
     }
   </section>
 </div>
+
+<Gallery labels={galleryLabels} />

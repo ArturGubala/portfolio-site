@@ -1,0 +1,366 @@
+---
+import type { GalleryLabels } from "@types";
+
+// Full-window image viewer. It picks up every `<a data-gallery="Group name">`
+// wrapping an <img> on the page; links sharing a name are browsed together.
+interface Props {
+  labels: GalleryLabels;
+}
+
+const { labels } = Astro.props;
+
+const iconButton =
+  "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-neutral transition-colors hover:bg-white/10 hover:text-white";
+// On phones the arrows sit at the bottom so they don't cover landscape images.
+const arrowButton =
+  "absolute bottom-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-neutral/20 bg-black/70 text-white transition-colors hover:border-neutral/40 hover:bg-[#1c232d] sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2";
+---
+
+<dialog
+  id="gallery"
+  class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent backdrop:bg-black"
+>
+  <!-- A <dialog> itself can't go fullscreen, so this wrapper does. It also takes
+  the initial focus, which would otherwise land on the first button. -->
+  <div
+    data-gallery-frame
+    tabindex="-1"
+    autofocus
+    data-enter-label={labels.enterFullscreen}
+    data-exit-label={labels.exitFullscreen}
+    class="group flex h-full w-full flex-col bg-black outline-none"
+  >
+    <div class="flex items-center justify-between gap-4 px-4 py-2">
+      <p class="min-w-0 truncate text-sm text-neutral">
+        <span data-gallery-title class="text-white"></span>
+        <span data-gallery-counter aria-live="polite" class="ml-2 tabular-nums"
+        ></span>
+      </p>
+      <div class="flex shrink-0 gap-1">
+        <button
+          type="button"
+          data-gallery-fullscreen
+          aria-label={labels.enterFullscreen}
+          title={labels.enterFullscreen}
+          class={iconButton}
+        >
+          <svg
+            class="h-5 w-5 group-[:fullscreen]:hidden"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>
+          </svg>
+          <svg
+            class="hidden h-5 w-5 group-[:fullscreen]:block"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-gallery-close
+          aria-label={labels.close}
+          title={labels.close}
+          class={iconButton}
+        >
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      data-gallery-stage
+      class="relative min-h-0 flex-1 touch-pan-y touch-pinch-zoom px-2 pb-2 sm:px-20"
+    >
+      <img
+        data-gallery-image
+        alt=""
+        draggable="false"
+        class="h-full w-full object-contain"
+      />
+      <button
+        type="button"
+        data-gallery-previous
+        aria-label={labels.previous}
+        title={labels.previous}
+        class:list={[arrowButton, "left-2 sm:left-5"]}
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-gallery-next
+        aria-label={labels.next}
+        title={labels.next}
+        class:list={[arrowButton, "right-2 sm:right-5"]}
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div
+      data-gallery-thumbs
+      class="flex shrink-0 gap-2 overflow-x-auto px-4 py-3 group-[:fullscreen]:hidden"
+    >
+    </div>
+  </div>
+
+  <template data-gallery-thumb-template>
+    <button
+      type="button"
+      class="shrink-0 cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-50 transition-opacity first:ml-auto last:mr-auto hover:opacity-100 aria-[current=true]:border-primary aria-[current=true]:opacity-100"
+    >
+      <img
+        alt=""
+        draggable="false"
+        class="h-14 w-auto min-w-10 object-cover object-top"
+      />
+    </button>
+  </template>
+</dialog>
+
+<style is:global>
+  html:has(#gallery[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+</style>
+
+<script>
+  const SWIPE_DISTANCE = 50;
+
+  const setupGallery = (
+    dialog: HTMLDialogElement,
+    links: HTMLAnchorElement[],
+  ) => {
+    const find = <T extends HTMLElement = HTMLElement>(name: string) =>
+      dialog.querySelector<T>(`[data-gallery-${name}]`)!;
+
+    const frame = find("frame");
+    const title = find("title");
+    const counter = find("counter");
+    const stage = find("stage");
+    const image = find<HTMLImageElement>("image");
+    const thumbs = find("thumbs");
+    const thumbTemplate = find<HTMLTemplateElement>("thumb-template");
+    const previousButton = find<HTMLButtonElement>("previous");
+    const nextButton = find<HTMLButtonElement>("next");
+    const fullscreenButton = find<HTMLButtonElement>("fullscreen");
+    const closeButton = find<HTMLButtonElement>("close");
+
+    let items: HTMLAnchorElement[] = [];
+    let current = 0;
+
+    const show = (index: number) => {
+      // Wrap around at both ends.
+      current = (index + items.length) % items.length;
+      const item = items[current];
+
+      image.src = item.href;
+      image.alt = item.querySelector("img")?.alt ?? "";
+      counter.textContent =
+        items.length > 1 ? `${current + 1} / ${items.length}` : "";
+
+      [...thumbs.children].forEach((thumb, thumbIndex) => {
+        thumb.setAttribute("aria-current", String(thumbIndex === current));
+      });
+      thumbs.children[current]?.scrollIntoView({
+        block: "nearest",
+        inline: "center",
+      });
+    };
+
+    const createThumb = (item: HTMLAnchorElement, index: number) => {
+      const thumb = (
+        thumbTemplate.content.cloneNode(true) as DocumentFragment
+      ).querySelector("button")!;
+      thumb.querySelector("img")!.src = item.href;
+      thumb.setAttribute("aria-label", item.querySelector("img")?.alt ?? "");
+      thumb.addEventListener("click", () => show(index));
+      return thumb;
+    };
+
+    const open = (link: HTMLAnchorElement) => {
+      const group = link.dataset.gallery ?? "";
+      items = links.filter((item) => item.dataset.gallery === group);
+      const isSingle = items.length === 1;
+
+      title.textContent = group;
+      dialog.setAttribute("aria-label", group);
+      previousButton.hidden = isSingle;
+      nextButton.hidden = isSingle;
+      thumbs.hidden = isSingle;
+      thumbs.replaceChildren(...(isSingle ? [] : items.map(createThumb)));
+
+      dialog.showModal();
+      show(items.indexOf(link));
+    };
+
+    const toggleFullscreen = () => {
+      if (document.fullscreenElement) {
+        void document.exitFullscreen();
+      } else {
+        // Rejects when the browser denies it; the gallery just stays windowed.
+        frame.requestFullscreen().catch(() => {});
+      }
+    };
+
+    // The <img> box fills the stage, so work out where the picture is painted.
+    const isOnPicture = ({ clientX, clientY }: MouseEvent) => {
+      const { left, top, width, height } = image.getBoundingClientRect();
+      const { naturalWidth, naturalHeight } = image;
+      if (!naturalWidth || !naturalHeight) return false;
+
+      const scale = Math.min(width / naturalWidth, height / naturalHeight);
+      return (
+        Math.abs(clientX - (left + width / 2)) <= (naturalWidth * scale) / 2 &&
+        Math.abs(clientY - (top + height / 2)) <= (naturalHeight * scale) / 2
+      );
+    };
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        // Keep "open in a new tab/window" shortcuts working.
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+        event.preventDefault();
+        open(link);
+      });
+    });
+
+    previousButton.addEventListener("click", () => show(current - 1));
+    nextButton.addEventListener("click", () => show(current + 1));
+    closeButton.addEventListener("click", () => dialog.close());
+
+    fullscreenButton.hidden = !document.fullscreenEnabled;
+    fullscreenButton.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", () => {
+      const label = document.fullscreenElement
+        ? frame.dataset.exitLabel!
+        : frame.dataset.enterLabel!;
+      fullscreenButton.setAttribute("aria-label", label);
+      fullscreenButton.title = label;
+    });
+
+    // Don't let mouse clicks move focus to a button: the focus ring would show up
+    // around it as soon as the arrow keys are used.
+    frame.addEventListener("mousedown", (event) => {
+      if ((event.target as Element).closest("button")) event.preventDefault();
+    });
+
+    stage.addEventListener("click", (event) => {
+      const isButton = (event.target as Element).closest("button");
+      if (!isButton && !isOnPicture(event)) dialog.close();
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      const actions: Record<string, () => void> = {
+        ArrowLeft: () => show(current - 1),
+        ArrowRight: () => show(current + 1),
+        Home: () => show(0),
+        End: () => show(items.length - 1),
+      };
+      const action = actions[event.key];
+      if (!action) return;
+      event.preventDefault();
+      action();
+    });
+
+    // Escape leaves fullscreen first and closes the gallery second.
+    dialog.addEventListener("cancel", (event) => {
+      if (!document.fullscreenElement) return;
+      event.preventDefault();
+      void document.exitFullscreen();
+    });
+
+    dialog.addEventListener("close", () => {
+      if (document.fullscreenElement) void document.exitFullscreen();
+      image.removeAttribute("src");
+      thumbs.replaceChildren();
+    });
+
+    let touchStart: { x: number; y: number } | null = null;
+    stage.addEventListener(
+      "touchstart",
+      ({ touches }) => {
+        // Pinching, or panning a zoomed-in picture, is not a swipe.
+        const isZoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+        touchStart =
+          touches.length === 1 && !isZoomed
+            ? { x: touches[0].clientX, y: touches[0].clientY }
+            : null;
+      },
+      { passive: true },
+    );
+    stage.addEventListener("touchend", ({ changedTouches }) => {
+      if (!touchStart || items.length === 1) return;
+      const deltaX = changedTouches[0].clientX - touchStart.x;
+      const deltaY = changedTouches[0].clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(deltaX) < SWIPE_DISTANCE) return;
+      if (Math.abs(deltaX) < Math.abs(deltaY)) return;
+      show(current + (deltaX < 0 ? 1 : -1));
+    });
+  };
+
+  const dialog = document.querySelector<HTMLDialogElement>("#gallery");
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>("a[data-gallery]"),
+  ];
+  if (dialog && links.length > 0) setupGallery(dialog, links);
+</script>

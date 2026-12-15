@@ -44,6 +44,15 @@ export interface UiStrings {
   projectDetailDownload: string;
   projectDetailScreenshots: string;
   projectDetailDiagrams: string;
+  gallery: GalleryLabels;
+}
+
+export interface GalleryLabels {
+  close: string;
+  previous: string;
+  next: string;
+  enterFullscreen: string;
+  exitFullscreen: string;
 }
 
 export interface SiteContent {

@@ -127,6 +127,13 @@ export const SITE_CONTENT: SiteContent = {
     projectDetailDownload: "Download",
     projectDetailScreenshots: "Screenshots",
     projectDetailDiagrams: "Diagrams",
+    gallery: {
+      close: "Close gallery",
+      previous: "Previous image",
+      next: "Next image",
+      enterFullscreen: "Full screen",
+      exitFullscreen: "Exit full screen",
+    },
   },
   about: {
     description: `
