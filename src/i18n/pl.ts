@@ -13,7 +13,10 @@ export const CONFIG_PL: SiteConfig = {
     { text: "O mnie", href: "#about" },
     { text: "Kontakt", href: "#contact" },
   ],
-  socialLinks: [{ text: "GitHub", href: "https://github.com/ArturGubala" }],
+  socialLinks: [
+    { text: "GitHub", href: "https://github.com/ArturGubala" },
+    { text: "LinkedIn", href: "https://www.linkedin.com/in/artur-gubala" },
+  ],
   socialImage: "/og-pl.png",
 };
 
