@@ -16,6 +16,7 @@ export interface UiStrings {
   projectSource: string;
   projectPreview: string;
   projectViewDetails: string;
+  projectTechnologies: string;
   projectTabFrontend: string;
   projectTabBackend: string;
   projectTabMobile: string;
@@ -71,12 +72,14 @@ export interface HeroProps {
   email: string;
 }
 
+export type ExperienceEntry = string | { title: string; description: string };
+
 export interface ExperienceProps {
   company: string;
   position: string;
   startDate: string;
   endDate: string;
-  summary: string | string[];
+  summary: string | ExperienceEntry[];
 }
 
 export type ProjectCategory = "frontend" | "backend" | "mobile" | "other";
@@ -88,6 +91,7 @@ export interface ProjectProps {
   linkPreview?: string;
   linkSource?: string;
   category: ProjectCategory;
+  technologies?: string[];
   slug?: string;
 }
 

@@ -100,6 +100,7 @@ export const SITE_CONTENT: SiteContent = {
     projectSource: "Source",
     projectPreview: "Preview",
     projectViewDetails: "View Details",
+    projectTechnologies: "Technologies",
     projectTabFrontend: "Frontend",
     projectTabBackend: "Backend",
     projectTabMobile: "Mobile",

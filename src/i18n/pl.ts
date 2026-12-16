@@ -1,10 +1,10 @@
 import type { SiteConfig, SiteContent } from "@types";
 
 export const CONFIG_PL: SiteConfig = {
-  title: "Artur Gubała — Fullstack Developer",
+  title: "Artur Gubała — Software Developer",
   author: "Artur Gubała",
   description:
-    "Tworzę aplikacje biznesowe w C# oraz rozwiązania oparte o systemy ERP (PCBiznes, Comarch). Specjalizuję się w aplikacjach mobilnych (Android & iOS), które usprawniają codzienną pracę firm i automatyzują procesy.",
+    "Tworzę oprogramowanie, które usprawnia procesy biznesowe i automatyzuje codzienną pracę. Pracuję z systemami ERP, bazami danych oraz aplikacjami webowymi i mobilnymi, łącząc różne technologie w spójne rozwiązania.",
   lang: "pl",
   siteLogo: "/artur-small.jpeg",
   navLinks: [
@@ -23,9 +23,9 @@ export const CONFIG_PL: SiteConfig = {
 export const CONTENT_PL: SiteContent = {
   hero: {
     name: "Artur Gubała",
-    specialty: "Fullstack Developer",
+    specialty: "Software Developer",
     summary:
-      "Tworzę aplikacje biznesowe w C# oraz rozwiązania oparte o systemy ERP (PCBiznes, Comarch). Specjalizuję się w aplikacjach mobilnych (Android & iOS), które usprawniają codzienną pracę firm i automatyzują procesy.",
+      "Tworzę oprogramowanie, które usprawnia procesy biznesowe i automatyzuje codzienną pracę. Pracuję z systemami ERP, bazami danych oraz aplikacjami webowymi i mobilnymi, łącząc różne technologie w spójne rozwiązania.",
     email: "example@email.com",
   },
   experience: [
@@ -45,9 +45,21 @@ export const CONTENT_PL: SiteContent = {
       startDate: "Wrzesień 2021",
       endDate: "Marzec 2026",
       summary: [
-        "Tworzenie i optymalizacja raportów na podstawie danych z różnych modułów systemu PCBiznes, z wykorzystaniem bazy danych Firebird (zaawansowane zapytania SQL, procedury składowane, triggery), zapewniających dokładne i aktualne dane biznesowe.",
-        "Projektowanie i rozwój rozszerzeń systemu PCBiznes, w tym tworzenie dedykowanych modułów i integracji. Utrzymywanie oraz rozwój REST API wykorzystywanego przez aplikacje mobilne. Integracja systemu z platformami e-commerce w celu synchronizacji danych (zamówienia, produkty, stany magazynowe).",
-        "Rozwój i utrzymanie aplikacji mobilnych wspierających pracę z systemem PCBiznes, obejmujący implementację nowych funkcjonalności, optymalizację działania oraz integrację z API i systemami backendowymi.",
+        {
+          title: "Raportowanie i bazy danych",
+          description:
+            "Projektowanie i optymalizacja raportów biznesowych w oparciu o dane z różnych modułów systemu PCBiznes. Tworzenie zaawansowanych zapytań SQL, procedur składowanych i triggerów w bazie Firebird.",
+        },
+        {
+          title: "Rozwój systemu i integracje",
+          description:
+            "Rozwój systemu PCBiznes poprzez tworzenie dedykowanych modułów, rozszerzeń i integracji. Projektowanie oraz utrzymywanie REST API, a także integracja systemu z platformami e-commerce w zakresie synchronizacji zamówień, produktów i stanów magazynowych.",
+        },
+        {
+          title: "Aplikacje mobilne",
+          description:
+            "Rozwój i utrzymanie aplikacji mobilnych współpracujących z systemem PCBiznes. Implementacja nowych funkcjonalności, integracja z API oraz optymalizacja działania aplikacji.",
+        },
       ],
     },
   ],
@@ -55,37 +67,41 @@ export const CONTENT_PL: SiteContent = {
     {
       name: "Tasky",
       summary:
-        "Aplikacja na Androida do planowania dnia — wydarzenia, zadania i przypomnienia w jednym miejscu, także bez internetu.",
+        "Organizator dnia na Androida, który łączy zadania, wydarzenia i przypomnienia w jednej aplikacji. Zaprojektowany z myślą o szybkim dostępie do najważniejszych informacji, również bez połączenia z internetem.",
       linkSource: "https://github.com/ArturGubala/Tasky",
       image: "/projects/tasky/tasky-card.webp",
       category: "mobile" as const,
+      technologies: ["Kotlin", "Jetpack Compose", "Room", "MVI"],
       slug: "tasky",
     },
     {
       name: "ScribbleDash",
       summary:
-        "Gra na Androida, w której przez 3 sekundy zapamiętujesz szkic, a potem rysujesz go z pamięci — z trzema trybami gry, punktacją i sklepem z nagrodami.",
+        "Gra mobilna sprawdzająca pamięć i precyzję. Zapamiętaj wyświetlony szkic, a następnie odtwórz go z pamięci. Trzy tryby rozgrywki, system punktacji i sklep z nagrodami urozmaicają zabawę.",
       linkSource: "https://github.com/ArturGubala/ScribbleDash",
       image: "/projects/scribbledash/scribbledash-card.webp",
       category: "mobile" as const,
+      technologies: ["Kotlin", "Jetpack Compose", "Canvas", "Room", "MVI"],
       slug: "scribbledash",
     },
     {
       name: "KwiatkiBeatkiAPI",
       summary:
-        "REST API w ASP.NET Core do obsługi magazynu — z logowaniem JWT, rolami użytkowników i generowaniem dokumentów PDF.",
+        "Backend aplikacji magazynowej oparty na ASP.NET Core. Udostępnia REST API, obsługuje uwierzytelnianie JWT i role użytkowników oraz umożliwia generowanie dokumentów PDF.",
       linkSource: "https://github.com/ArturGubala/KwiatkiBeatkiAPI",
       image: "/projects/kwiatki-beatki-api/kwiatki-beatki-api-card.webp",
       category: "backend" as const,
+      technologies: ["ASP.NET Core", "REST API", "JWT"],
       slug: "kwiatki-beatki-api",
     },
     {
       name: "Battle City Clone",
       summary:
-        "Klon klasycznej gry Battle City z konsoli NES, napisany w Pythonie i Pygame — z niszczeniem murów i przeciwnikiem sterowanym przez komputer.",
+        "Klon klasycznej gry Battle City z konsoli NES, stworzony w Pythonie i Pygame. Projekt obejmuje mechanikę poruszania się i niszczenia przeszkód oraz przeciwnika sterowanego przez komputer.",
       linkSource: "https://github.com/ArturGubala/Battle-City-Clone",
       image: "/projects/battle-city-clone/battle-city-clone-card.webp",
       category: "other" as const,
+      technologies: ["Python", "Pygame"],
       slug: "battle-city-clone",
     },
   ],
@@ -97,6 +113,7 @@ export const CONTENT_PL: SiteContent = {
     projectSource: "Kod źródłowy",
     projectPreview: "Podgląd",
     projectViewDetails: "Zobacz szczegóły",
+    projectTechnologies: "Technologie",
     projectTabFrontend: "Frontend",
     projectTabBackend: "Backend",
     projectTabMobile: "Mobile",
@@ -104,7 +121,7 @@ export const CONTENT_PL: SiteContent = {
     projectsEmptyState: "Wkrótce coś tu wyląduje!",
     contactTitle: "Kontakt",
     contactDescription:
-      "Masz pytanie lub chcesz nawiązać współpracę? Wyślij mi wiadomość, a odezwę się tak szybko, jak to możliwe.",
+      "Masz pomysł na projekt, pytanie lub propozycję współpracy? Napisz do mnie. Chętnie porozmawiam o tym, co możemy wspólnie stworzyć.",
     contactNameLabel: "Imię",
     contactNamePlaceholder: "Twoje imię",
     contactEmailLabel: "Email",
@@ -139,7 +156,7 @@ export const CONTENT_PL: SiteContent = {
       slug: "tasky",
       name: "Tasky",
       summary:
-        "Aplikacja na Androida do planowania dnia — wydarzenia, zadania i przypomnienia w jednym miejscu, także bez internetu.",
+        "Organizator dnia na Androida, który łączy zadania, wydarzenia i przypomnienia w jednej aplikacji. Zaprojektowany z myślą o szybkim dostępie do najważniejszych informacji, również bez połączenia z internetem.",
       description: `Tasky to natywna aplikacja na Androida do zarządzania agendą: wydarzeniami, zadaniami i przypomnieniami zebranymi w jednym widoku dnia. Obejmuje pełną ścieżkę użytkownika — od rejestracji i logowania, przez plan dnia, po edycję szczegółów i powiadomienia.
 
 Ekran główny pokazuje agendę wybranego dnia z poziomym wyborem daty (±15 dni), kalendarzem oraz wskaźnikiem bieżącej godziny. Nowe wpisy dodaje się z menu przycisku „+”, a każdy element można otworzyć, edytować lub usunąć z menu kontekstowego. Zadania oznacza się jako wykonane bezpośrednio z listy.
@@ -190,7 +207,7 @@ Zależności są wstrzykiwane przez Koin, a błędy modelowane typowanym wrapper
       slug: "scribbledash",
       name: "ScribbleDash",
       summary:
-        "Gra na Androida, w której przez 3 sekundy zapamiętujesz szkic, a potem rysujesz go z pamięci — z trzema trybami gry, punktacją i sklepem z nagrodami.",
+        "Gra mobilna sprawdzająca pamięć i precyzję. Zapamiętaj wyświetlony szkic, a następnie odtwórz go z pamięci. Trzy tryby rozgrywki, system punktacji i sklep z nagrodami urozmaicają zabawę.",
       description: `ScribbleDash to natywna gra na Androida, która sprawdza pamięć wzrokową i precyzję rysowania. Na początku rundy gracz przez 3 sekundy widzi prosty szkic — jeden z 34 wzorów, np. helikopter, kota albo rakietę — a gdy obrazek zniknie, rysuje go palcem z pamięci. Aplikacja porównuje rysunek ze wzorem i od razu pokazuje wynik procentowy, ocenę od „Oops” do „Woohoo!” oraz oba rysunki obok siebie.
 
 Gra ma trzy tryby: One Round Wonder (jedna runda nastawiona na dokładność), Speed Draw (jak najwięcej rysunków w 45 sekund — liczą się te z wynikiem co najmniej 40%) i Endless Mode (kolejne rysunki tak długo, jak wynik nie spadnie poniżej 70%). Przed startem wybiera się poziom trudności — Beginner, Challenging albo Master — od którego zależy, jak dokładnie trzeba trafić w linie wzoru. Na płótnie można cofać i ponawiać do 5 ostatnich ruchów.
@@ -238,7 +255,7 @@ Statystyki, portfel monet i przedmioty sklepu przechowuje Room. Baza jest wypeł
       slug: "kwiatki-beatki-api",
       name: "KwiatkiBeatkiAPI",
       summary:
-        "REST API w ASP.NET Core do obsługi magazynu — z logowaniem JWT, rolami użytkowników i generowaniem dokumentów PDF.",
+        "Backend aplikacji magazynowej oparty na ASP.NET Core. Udostępnia REST API, obsługuje uwierzytelnianie JWT i role użytkowników oraz umożliwia generowanie dokumentów PDF.",
       description: `KwiatkiBeatkiAPI to backend do zarządzania towarami i dokumentami magazynowymi. Udostępnia REST API, z którego może korzystać aplikacja webowa lub mobilna.
 
 Obejmuje kartoteki towarów i producentów, dokumenty z automatyczną numeracją oraz ich wydruk do PDF. Dostęp jest oparty na logowaniu i rolach użytkowników, a całe API jest opisane w Swaggerze.`,
@@ -277,7 +294,7 @@ Dostęp zabezpieczają tokeny JWT z odświeżaniem i rolami. Dane wejściowe spr
       slug: "battle-city-clone",
       name: "Battle City Clone",
       summary:
-        "Klon klasycznej gry Battle City z konsoli NES, napisany w Pythonie i Pygame — z niszczeniem murów i przeciwnikiem sterowanym przez komputer.",
+        "Klon klasycznej gry Battle City z konsoli NES, stworzony w Pythonie i Pygame. Projekt obejmuje mechanikę poruszania się i niszczenia przeszkód oraz przeciwnika sterowanego przez komputer.",
       description: `Battle City Clone to uproszczona wersja znanej gry z czołgami. Gracz jeździ po planszy pełnej ceglanych murów, strzela i walczy z przeciwnikiem, który porusza się samodzielnie.
 
 Mury można niszczyć pociskami, a stalowa ramka planszy jest nie do przebicia. Ruch czołgów jest animowany, a przy skręcaniu gra delikatnie pomaga trafić w wąskie przejście.`,
@@ -300,9 +317,9 @@ Plansza składa się z warstw przygotowanych w edytorze Tiled i wczytywanych z p
     },
   ],
   about: {
-    description: `Cześć, jestem Artur. Najwięcej satysfakcji daje mi moment, w którym ręczna, czasochłonna czynność zamienia się w kilka kliknięć — i właśnie takimi rzeczami zajmuję się zawodowo od 2021 roku. Na co dzień pracuję na każdej warstwie: od bazy danych, przez backend, po interfejs użytkownika. Dzięki temu widzę całe rozwiązanie, a nie tylko jego fragment.
+    description: `Cześć, jestem Artur. Od 2021 roku zawodowo tworzę oprogramowanie dla firm i na co dzień mam styczność z każdą warstwą aplikacji: od bazy danych, przez backend, po interfejs użytkownika. Dzięki temu widzę całe rozwiązanie, a nie tylko jego fragment. Najwięcej satysfakcji daje mi zamienianie ręcznej, czasochłonnej pracy w kilka kliknięć.
 
-Zanim zacznę programować, chcę dobrze poznać proces, który mam poprawić, i ludzi, którzy będą z tego korzystać. Cenię prostotę, przewidywalne działanie i kod, do którego za rok łatwo wrócić.
+Zanim zacznę programować, chcę dobrze poznać proces, który mam usprawnić, i ludzi, którzy będą korzystać z gotowego rozwiązania. Cenię prostotę, przewidywalne działanie i kod, do którego za rok łatwo wrócić.
 
 Poza projektami komercyjnymi rozwijam się w natywnym Androidzie — Kotlin i Jetpack Compose. Efekty znajdziesz wyżej, w zakładce Mobile.`,
     image: "/artur-big.jpeg",

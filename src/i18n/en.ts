@@ -1,10 +1,10 @@
 import type { SiteConfig, SiteContent } from "@types";
 
 export const CONFIG_EN: SiteConfig = {
-  title: "Artur Gubała — Fullstack Developer",
+  title: "Artur Gubała — Software Developer",
   author: "Artur Gubała",
   description:
-    "I build business applications in C# and develop solutions based on ERP systems (PCBiznes, Comarch). I specialize in mobile (Android & iOS) applications that streamline daily business operations and automate processes.",
+    "I build software that streamlines business processes and automates everyday work. I work with ERP systems, databases, and web and mobile applications, combining different technologies into cohesive solutions.",
   lang: "en",
   siteLogo: "/artur-small.jpeg",
   navLinks: [
@@ -23,9 +23,9 @@ export const CONFIG_EN: SiteConfig = {
 export const CONTENT_EN: SiteContent = {
   hero: {
     name: "Artur Gubała",
-    specialty: "Fullstack Developer",
+    specialty: "Software Developer",
     summary:
-      "I build business applications in C# and develop solutions based on ERP systems (PCBiznes, Comarch). I specialize in mobile (Android & iOS) applications that streamline daily business operations and automate processes.",
+      "I build software that streamlines business processes and automates everyday work. I work with ERP systems, databases, and web and mobile applications, combining different technologies into cohesive solutions.",
     email: "example@email.com",
   },
   experience: [
@@ -45,9 +45,21 @@ export const CONTENT_EN: SiteContent = {
       startDate: "Sep 2021",
       endDate: "Mar 2026",
       summary: [
-        "Design and optimization of reports based on data from various PCBiznes system modules, using the Firebird database (advanced SQL queries, stored procedures, triggers) to ensure accurate and up-to-date business insights.",
-        "Development of custom extensions for the PCBiznes system, including dedicated modules and integrations. Maintenance and further development of a REST API used by mobile applications. Integration with e-commerce platforms to enable data synchronization (orders, products, inventory levels).",
-        "Development and maintenance of mobile applications supporting daily work with the PCBiznes system, including implementation of new features, performance optimization, and integration with APIs and backend systems.",
+        {
+          title: "Reporting and databases",
+          description:
+            "Design and optimization of business reports based on data from various PCBiznes system modules. Development of advanced SQL queries, stored procedures and triggers in the Firebird database.",
+        },
+        {
+          title: "System development and integrations",
+          description:
+            "Development of the PCBiznes system through dedicated modules, extensions and integrations. Design and maintenance of a REST API, as well as integration with e-commerce platforms to synchronize orders, products and inventory levels.",
+        },
+        {
+          title: "Mobile applications",
+          description:
+            "Development and maintenance of mobile applications that work with the PCBiznes system. Implementation of new features, API integration and performance optimization.",
+        },
       ],
     },
   ],
@@ -55,37 +67,41 @@ export const CONTENT_EN: SiteContent = {
     {
       name: "Tasky",
       summary:
-        "An Android app for planning your day — events, tasks and reminders in one place, even without internet.",
+        "A day planner for Android that brings tasks, events and reminders together in one app. Designed for quick access to the most important information, even without an internet connection.",
       linkSource: "https://github.com/ArturGubala/Tasky",
       image: "/projects/tasky/tasky-card.webp",
       category: "mobile" as const,
+      technologies: ["Kotlin", "Jetpack Compose", "Room", "MVI"],
       slug: "tasky",
     },
     {
       name: "ScribbleDash",
       summary:
-        "An Android drawing game: memorise a sketch shown for 3 seconds, then redraw it from memory — with three game modes, scoring and a rewards shop.",
+        "A mobile game that tests memory and precision. Memorise the sketch on the screen, then redraw it from memory. Three game modes, a scoring system and a rewards shop keep things interesting.",
       linkSource: "https://github.com/ArturGubala/ScribbleDash",
       image: "/projects/scribbledash/scribbledash-card.webp",
       category: "mobile" as const,
+      technologies: ["Kotlin", "Jetpack Compose", "Canvas", "Room", "MVI"],
       slug: "scribbledash",
     },
     {
       name: "KwiatkiBeatkiAPI",
       summary:
-        "An ASP.NET Core REST API for stock management — with JWT sign-in, user roles and PDF document generation.",
+        "The backend of a stock management application, built with ASP.NET Core. It exposes a REST API, handles JWT authentication and user roles, and generates PDF documents.",
       linkSource: "https://github.com/ArturGubala/KwiatkiBeatkiAPI",
       image: "/projects/kwiatki-beatki-api/kwiatki-beatki-api-card.webp",
       category: "backend" as const,
+      technologies: ["ASP.NET Core", "REST API", "JWT"],
       slug: "kwiatki-beatki-api",
     },
     {
       name: "Battle City Clone",
       summary:
-        "A clone of the NES classic Battle City, written in Python with Pygame — with destructible walls and a computer-controlled enemy.",
+        "A clone of the NES classic Battle City, built in Python with Pygame. It features tank movement, destructible obstacles and a computer-controlled enemy.",
       linkSource: "https://github.com/ArturGubala/Battle-City-Clone",
       image: "/projects/battle-city-clone/battle-city-clone-card.webp",
       category: "other" as const,
+      technologies: ["Python", "Pygame"],
       slug: "battle-city-clone",
     },
   ],
@@ -97,6 +113,7 @@ export const CONTENT_EN: SiteContent = {
     projectSource: "Source",
     projectPreview: "Preview",
     projectViewDetails: "View Details",
+    projectTechnologies: "Technologies",
     projectTabFrontend: "Frontend",
     projectTabBackend: "Backend",
     projectTabMobile: "Mobile",
@@ -104,7 +121,7 @@ export const CONTENT_EN: SiteContent = {
     projectsEmptyState: "No projects available yet. Stay tuned!",
     contactTitle: "Get in Touch",
     contactDescription:
-      "Have a question or want to work together? Send me a message and I'll get back to you as soon as possible.",
+      "Have a project idea, a question or a proposal to work together? Drop me a line. I'd be happy to talk about what we can create together.",
     contactNameLabel: "Name",
     contactNamePlaceholder: "Your name",
     contactEmailLabel: "Email",
@@ -140,7 +157,7 @@ export const CONTENT_EN: SiteContent = {
       slug: "tasky",
       name: "Tasky",
       summary:
-        "An Android app for planning your day — events, tasks and reminders in one place, even without internet.",
+        "A day planner for Android that brings tasks, events and reminders together in one app. Designed for quick access to the most important information, even without an internet connection.",
       description: `Tasky is a native Android agenda app that brings events, tasks and reminders together in a single day view. It covers the full user journey — from sign-up and login, through the daily plan, to editing details and notifications.
 
 The main screen shows the agenda for the selected day, with a horizontal date picker (±15 days), a calendar and a current-time indicator. New entries are added from the "+" button menu, and every item can be opened, edited or deleted from its context menu. Tasks can be marked as done right from the list.
@@ -191,7 +208,7 @@ Dependencies are injected with Koin, and errors are modelled with a typed Result
       slug: "scribbledash",
       name: "ScribbleDash",
       summary:
-        "An Android drawing game: memorise a sketch shown for 3 seconds, then redraw it from memory — with three game modes, scoring and a rewards shop.",
+        "A mobile game that tests memory and precision. Memorise the sketch on the screen, then redraw it from memory. Three game modes, a scoring system and a rewards shop keep things interesting.",
       description: `ScribbleDash is a native Android game that tests visual memory and drawing precision. At the start of each round the player sees a simple sketch for 3 seconds — one of 34 templates, such as a helicopter, a cat or a rocket — and once it disappears, redraws it from memory with a finger. The app compares the drawing with the template and immediately shows a percentage score, a rating from "Oops" to "Woohoo!" and both drawings side by side.
 
 There are three game modes: One Round Wonder (a single round focused on accuracy), Speed Draw (as many drawings as possible in 45 seconds — only those scoring at least 40% count) and Endless Mode (keep drawing for as long as the score stays at 70% or more). Before starting, the player picks a difficulty level — Beginner, Challenging or Master — which decides how precisely the lines of the template have to be hit. The canvas supports undo and redo for the last 5 moves.
@@ -239,7 +256,7 @@ Statistics, the coin wallet and shop items are stored in Room. The database is s
       slug: "kwiatki-beatki-api",
       name: "KwiatkiBeatkiAPI",
       summary:
-        "An ASP.NET Core REST API for stock management — with JWT sign-in, user roles and PDF document generation.",
+        "The backend of a stock management application, built with ASP.NET Core. It exposes a REST API, handles JWT authentication and user roles, and generates PDF documents.",
       description: `KwiatkiBeatkiAPI is a backend for managing items and stock documents. It exposes a REST API that a web or mobile app can use.
 
 It covers item and producer records, documents with automatic numbering and PDF printouts. Access is based on sign-in and user roles, and the whole API is documented in Swagger.`,
@@ -278,7 +295,7 @@ Access is secured with JWTs, with token refresh and roles. Input is checked by F
       slug: "battle-city-clone",
       name: "Battle City Clone",
       summary:
-        "A clone of the NES classic Battle City, written in Python with Pygame — with destructible walls and a computer-controlled enemy.",
+        "A clone of the NES classic Battle City, built in Python with Pygame. It features tank movement, destructible obstacles and a computer-controlled enemy.",
       description: `Battle City Clone is a simplified version of the well-known tank game. The player drives around a stage full of brick walls, shoots and fights an enemy that moves on its own.
 
 Walls can be destroyed with bullets, while the steel border of the stage is unbreakable. Tank movement is animated, and the game gently helps the player line up with narrow gaps when turning.`,
@@ -301,7 +318,7 @@ The stage is made of layers prepared in the Tiled editor and loaded from CSV fil
     },
   ],
   about: {
-    description: `Hi, I'm Artur. Nothing satisfies me more than watching a manual, time-consuming task turn into a few clicks — and that's exactly what I've been doing professionally since 2021. I work across every layer: from the database, through the backend, to the user interface. That way I see the whole solution, not just one piece of it.
+    description: `Hi, I'm Artur. I've been building business software professionally since 2021, and day to day I deal with every layer of an application: from the database, through the backend, to the user interface. That way I see the whole solution, not just one piece of it. What I enjoy most is turning manual, time-consuming work into a few clicks.
 
 Before I start programming, I want to really understand the process I'm improving and the people who will use the result. I value simplicity, predictable behavior and code that's easy to come back to a year later.
 
