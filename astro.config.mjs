@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://gubala-artur.dev",
   i18n: {
     defaultLocale: "pl",
     locales: ["pl", "en"],
